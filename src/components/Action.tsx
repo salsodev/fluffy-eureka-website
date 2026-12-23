@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { site, whatsappLink } from '@/site.config'
 import { cn } from '@/lib'
 
-const base = 'inline-flex h-14 items-center justify-center rounded-full px-7 text-lg font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.97]'
+const base = 'inline-flex h-14 items-center justify-center rounded-xl px-7 text-lg font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.97]'
 
 /** The main action everywhere: open a store in the app. */
 export function CreateStore({ inverse, className }: { inverse?: boolean; className?: string }) {

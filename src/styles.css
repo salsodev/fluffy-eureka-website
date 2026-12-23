@@ -8,23 +8,20 @@
 
   --color-ink: #17142f;
   --color-soft: #56536e;
-  --color-line: #e3e1ee;
+  --color-line: #e2e3ec;
   --color-cobalt: #1f3fe0;
   --color-cobalt-dark: #162fae;
   --color-marigold: #ffb81f;
   --color-orange: #ff6a3d;
 
-  --color-sky: #e1e8ff;
-  --color-butter: #fff0c2;
-  --color-mint: #d2f1e0;
-  --color-peach: #ffe1d5;
-  --color-lilac: #ebe3ff;
+  --color-sky: #e4e9ff;
+  --color-fog: #f5f6fa;
 
   /* Money: still out, and in. */
   --color-out: #934a00;
   --color-out-soft: #ffeccd;
   --color-in: #0a6840;
-  --color-in-soft: #d2f1e0;
+  --color-in-soft: #dcf3e7;
 
   --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem);
   --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem);
@@ -101,6 +98,17 @@
     .reveal-left { transform: translateX(-32px) scale(0.96); }
     .reveal-right { transform: translateX(32px) scale(0.96); }
     .reveal[data-in='true'] { opacity: 1; transform: none; }
+  }
+
+  /* Questions open smoothly where the browser can. */
+  @supports (interpolate-size: allow-keywords) {
+    .smooth-open { interpolate-size: allow-keywords; }
+    .smooth-open::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.35s var(--ease-out-soft), content-visibility 0.35s allow-discrete;
+    }
+    .smooth-open[open]::details-content { height: auto; }
   }
 
   .prose-site h2 { @apply mt-12 text-2xl; }

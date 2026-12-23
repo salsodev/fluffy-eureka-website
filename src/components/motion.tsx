@@ -28,23 +28,3 @@ export function Reveal({ from = 'below', delay = 0, className, children }: { fro
     </div>
   )
 }
-
-/** Naira that counts up the first time it is seen. */
-export function CountUp({ to, className }: { to: number; className?: string }) {
-  const [ref, seen] = useSeen<HTMLSpanElement>(0.6)
-  const [value, setValue] = useState(to)
-  useEffect(() => {
-    if (!seen || prefersStill()) return
-    const start = performance.now()
-    let frame = 0
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 1300)
-      setValue(Math.round((to * (1 - (1 - t) ** 4)) / 500) * 500)
-      if (t < 1) frame = requestAnimationFrame(tick)
-      else setValue(to)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [seen, to])
-  return <span ref={ref} className={cn('tabular-nums', className)}>₦{value.toLocaleString('en-NG')}</span>
-}

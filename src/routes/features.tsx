@@ -1,11 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Panel, Rows } from '@/components/Product'
-import type { Row } from '@/components/Product'
-import { Reveal } from '@/components/motion'
-import { Photo } from '@/components/Photo'
+import { FeatureStory } from '@/components/FeatureStory'
+import type { Area } from '@/components/FeatureStory'
 import { PageTop, PilotBand } from '@/components/Section'
-import { cn, pageHead } from '@/lib'
-import type { PhotoName } from '@/photos'
+import { pageHead } from '@/lib'
 
 export const Route = createFileRoute('/features')({
   head: () => pageHead(
@@ -16,21 +13,9 @@ export const Route = createFileRoute('/features')({
   component: FeaturesPage,
 })
 
-interface Area {
-  id: string
-  name: string
-  photo: PhotoName
-  alt: string
-  tint: string
-  title: string
-  lead: string
-  points: Array<{ name: string; text: string }>
-  panel: { title: string; note?: string; rows: Array<Row> }
-}
-
 const AREAS: Array<Area> = [
   {
-    id: 'orders', name: 'Orders', photo: 'order', alt: 'A customer smiling at her phone', tint: 'bg-sky',
+    id: 'orders', name: 'Orders', photo: 'order', alt: 'A customer smiling at her phone',
     title: 'Every order in one place, wherever it came from',
     lead: 'Your form, your online store or a chat with your staff: they all land in the same list.',
     points: [
@@ -46,7 +31,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'confirmation', name: 'Confirmation', photo: 'call', alt: 'A call agent in a headset, laughing', tint: 'bg-peach',
+    id: 'confirmation', name: 'Confirmation', photo: 'call', alt: 'A call agent in a headset, laughing',
     title: 'A quick call saves a long trip',
     lead: 'See who to call, what they said last time, and what to do next.',
     points: [
@@ -62,7 +47,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'delivery', name: 'Delivery', photo: 'ride', alt: 'A delivery rider on a motorbike holding a parcel', tint: 'bg-butter',
+    id: 'delivery', name: 'Delivery', photo: 'ride', alt: 'A delivery rider on a motorbike holding a parcel',
     title: 'Know who has the parcel right now',
     lead: 'Your own riders, a small courier or a Terminal Africa booking, all followed the same way.',
     points: [
@@ -78,7 +63,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'cash', name: 'Cash and profit', photo: 'owner', alt: 'A store owner smiling at her laptop', tint: 'bg-mint',
+    id: 'cash', name: 'Cash and profit', photo: 'owner', alt: 'A store owner smiling at her laptop',
     title: 'Bring all the money home',
     lead: 'The moment a rider collects, the amount sits against their name until you receive it.',
     points: [
@@ -94,7 +79,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'stock', name: 'Stock and buying', photo: 'pack', alt: 'A man packing a parcel', tint: 'bg-lilac',
+    id: 'stock', name: 'Stock and buying', photo: 'pack', alt: 'A man packing a parcel',
     title: 'Only sell what you really have',
     lead: 'Sales, returns, transfers and new deliveries all change the same count.',
     points: [
@@ -110,7 +95,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'marketers', name: 'Marketers', photo: 'desk', alt: 'A woman on a phone call at her desk', tint: 'bg-sky',
+    id: 'marketers', name: 'Marketers', photo: 'desk', alt: 'A woman on a phone call at her desk',
     title: 'Pay marketers for orders that landed',
     lead: 'Results come from the orders themselves, so nobody has to take a screenshot’s word for it.',
     points: [
@@ -126,7 +111,7 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'team', name: 'Team', photo: 'fashion', alt: 'A smiling trader in her stall', tint: 'bg-peach',
+    id: 'team', name: 'Team', photo: 'team', alt: 'Two colleagues working together at a laptop',
     title: 'Trust your team with the right things',
     lead: 'Everyone gets the screens their job needs, at the locations where they work.',
     points: [
@@ -147,35 +132,9 @@ const AREAS: Array<Area> = [
 function FeaturesPage() {
   return (
     <>
-      <PageTop tint="bg-marigold" title="Less chasing. More selling." lead="Here is what DukaOps does for each person in your store, from the first order to the last naira." />
-
-      <nav aria-label="Features on this page" className="wrap mt-8 flex flex-wrap gap-2.5">
-        {AREAS.map((area) => <a key={area.id} href={`#${area.id}`} className={cn('rounded-full px-5 py-2.5 font-semibold transition-transform hover:-translate-y-0.5', area.tint)}>{area.name}</a>)}
-      </nav>
-
-      <div className="wrap space-y-28 py-24 lg:space-y-40 lg:py-32">
-        {AREAS.map((area, index) => {
-          const flip = index % 2 === 1
-          return (
-            <section key={area.id} id={area.id} className="grid scroll-mt-28 items-center gap-12 lg:grid-cols-2 lg:gap-24">
-              <Reveal from={flip ? 'right' : 'left'} className={cn('relative pb-24 sm:pb-20', flip && 'lg:order-2')}>
-                <div className={cn('aspect-[5/6] overflow-hidden sm:aspect-square rounded-[2rem]', area.tint)}><Photo name={area.photo} alt={area.alt} className="object-[50%_15%]" /></div>
-                <div className={cn('absolute bottom-0 w-[92%] sm:w-[84%]', flip ? 'left-0 sm:-left-6' : 'right-0 sm:-right-6')}>
-                  <Panel {...area.panel} label={`${area.panel.title} in DukaOps, with example data`}><Rows rows={area.panel.rows.slice(0, 3)} /></Panel>
-                </div>
-              </Reveal>
-              <Reveal>
-                <h2 className="text-title leading-[1.02] tracking-[-0.025em]">{area.title}</h2>
-                <p className="mt-5 text-lead text-soft">{area.lead}</p>
-                <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                  {area.points.map((point) => <div key={point.name}><dt className="text-lg font-semibold">{point.name}</dt><dd className="mt-1 leading-normal text-soft">{point.text}</dd></div>)}
-                </dl>
-              </Reveal>
-            </section>
-          )
-        })}
-      </div>
-
+      <PageTop title="Less chasing. More selling." lead="What DukaOps does for each person in your store, from the first order to the last naira." />
+      <FeatureStory areas={AREAS} />
+      <div className="h-16 lg:h-24" />
       <PilotBand />
     </>
   )

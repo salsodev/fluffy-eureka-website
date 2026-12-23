@@ -5,16 +5,16 @@ import { cn } from '@/lib'
 import { Photo } from './Photo'
 import { prefersStill } from './motion'
 
-interface Stop { photo: PhotoName; alt: string; title: string; text: string; status: string; tint: string }
+interface Stop { photo: PhotoName; alt: string; title: string; text: string; status: string }
 
 /** The people one order passes through, in order. */
 const STOPS: Array<Stop> = [
-  { photo: 'order', alt: 'A customer smiling at her phone', title: 'Chika sees your ad and orders', text: 'She orders on your form, with delivery already priced for Ikeja. The campaign that brought her gets the credit.', status: '₦11,500 order received', tint: 'bg-sky' },
-  { photo: 'call', alt: 'A call agent in a headset, laughing', title: 'Bisi calls to confirm', text: 'She gets a yes, notes “tomorrow after 2”, and the tees are set aside so nobody else can buy them.', status: 'Confirmed for tomorrow', tint: 'bg-peach' },
-  { photo: 'pack', alt: 'A man packing a parcel', title: 'Kunle packs it', text: 'He sees exactly what goes in the box, and which of your locations it leaves from.', status: 'Packed, 2 items', tint: 'bg-mint' },
-  { photo: 'ride', alt: 'A delivery rider on a motorbike holding a parcel', title: 'Musa takes it out', text: 'The parcel opens in his phone’s browser, so there is no app to install. The ₦11,500 he should collect is on record.', status: 'Out for delivery', tint: 'bg-butter' },
-  { photo: 'open', alt: 'A customer smiling as she opens her parcel', title: 'Chika opens the door', text: 'She checks her tees, pays, and gives Musa her four-digit code. The code closes the delivery, not his word.', status: 'Delivered, code matched', tint: 'bg-lilac' },
-  { photo: 'owner', alt: 'A store owner smiling at her laptop', title: 'You get your money', text: 'Musa hands in the cash and you tick it off. Take away the ad, the delivery and the goods, and see what you made.', status: '₦11,500 handed in', tint: 'bg-mint' },
+  { photo: 'order', alt: 'A customer smiling at her phone', title: 'Chika sees your ad and orders', text: 'She orders on your form, with delivery already priced for Ikeja. The campaign that brought her gets the credit.', status: '₦11,500 order received' },
+  { photo: 'call', alt: 'A call agent in a headset, laughing', title: 'Bisi calls to confirm', text: 'She gets a yes, notes “tomorrow after 2”, and the tees are set aside so nobody else can buy them.', status: 'Confirmed for tomorrow' },
+  { photo: 'pack', alt: 'A man packing a parcel', title: 'Kunle packs it', text: 'He sees exactly what goes in the box, and which of your locations it leaves from.', status: 'Packed, 2 items' },
+  { photo: 'ride', alt: 'A delivery rider on a motorbike holding a parcel', title: 'Musa takes it out', text: 'The parcel opens in his phone’s browser, so there is no app to install. The ₦11,500 he should collect is on record.', status: 'Out for delivery' },
+  { photo: 'open', alt: 'A customer smiling as she opens her parcel', title: 'Chika opens the door', text: 'She checks her tees, pays, and gives Musa her four-digit code. The code closes the delivery, not his word.', status: 'Delivered, code matched' },
+  { photo: 'owner', alt: 'A store owner smiling at her laptop', title: 'You get your money', text: 'Musa hands in the cash and you tick it off. Take away the ad, the delivery and the goods, and see what you made.', status: '₦11,500 handed in' },
 ]
 
 /**
@@ -112,7 +112,7 @@ export function OrderRoute() {
         return (
           <li key={stop.title} className="grid items-center gap-7 lg:grid-cols-2 lg:gap-24">
             <div className={cn('relative w-full max-w-[27rem]', flip ? 'lg:order-2 lg:justify-self-end' : '')}>
-              <div data-stop className={cn('aspect-square overflow-hidden rounded-[2rem] transition-transform duration-700 ease-out-soft', stop.tint, here ? 'scale-100' : 'scale-[0.94]')}>
+              <div data-stop className={cn('aspect-square overflow-hidden rounded-3xl transition-transform duration-700 ease-out-soft', 'bg-fog', here ? 'scale-100' : 'scale-[0.94]')}>
                 <Photo name={stop.photo} alt={stop.alt} sizes="(min-width: 64rem) 27rem, 92vw" />
               </div>
               <p className={cn('absolute -bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white py-2.5 pr-5 pl-2.5 font-semibold shadow-[0_14px_30px_-12px_rgb(23_20_47/0.5)] transition-all duration-500 ease-out-soft', here ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-90 opacity-0')}>

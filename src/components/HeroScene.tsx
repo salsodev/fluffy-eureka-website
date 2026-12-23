@@ -25,7 +25,7 @@ export function HeroScene() {
   const paid = done === STEPS.length
   return (
     <div className="relative mx-auto w-full max-w-[34rem] lg:mx-0">
-      <div className="aspect-square animate-open sm:aspect-[10/11] overflow-hidden rounded-[2rem]">
+      <div className="aspect-square animate-open sm:aspect-[10/11] overflow-hidden rounded-3xl">
         <Photo name="hero" alt="A smiling store owner sitting among parcels ready to send" eager sizes="(min-width: 64rem) 34rem, 92vw" className="object-[50%_40%]" />
       </div>
 

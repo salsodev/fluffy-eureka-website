@@ -1,18 +1,27 @@
-import { ChevronDown } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-export function Faq({ items }: { items: Array<{ question: string; answer: ReactNode }> }) {
+interface Item { question: string; answer: ReactNode }
+
+function Column({ items }: { items: Array<Item> }) {
   return (
     <div className="space-y-3">
       {items.map((item) => (
-        <details key={item.question} className="group rounded-3xl bg-white px-6 open:pb-1 sm:px-8">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold hover:text-cobalt sm:text-xl [&::-webkit-details-marker]:hidden">
+        <details key={item.question} className="smooth-open group rounded-2xl border border-line bg-white transition-colors open:border-cobalt/50">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
             {item.question}
-            <ChevronDown className="h-6 w-6 shrink-0 text-cobalt transition-transform duration-300 group-open:rotate-180" aria-hidden />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fog text-cobalt transition-colors group-open:bg-cobalt group-open:text-white"><Plus className="h-5 w-5 transition-transform duration-300 group-open:rotate-45" aria-hidden /></span>
           </summary>
-          <div className="max-w-prose pb-6 text-soft">{item.answer}</div>
+          <div className="px-6 pb-6 text-soft">{item.answer}</div>
         </details>
       ))}
     </div>
   )
+}
+
+/** Questions that open in place. In two columns, one opening never moves the other. */
+export function Faq({ items, columns }: { items: Array<Item>; columns?: boolean }) {
+  if (!columns) return <Column items={items} />
+  const half = Math.ceil(items.length / 2)
+  return <div className="grid gap-3 lg:grid-cols-2 lg:gap-5"><Column items={items.slice(0, half)} /><Column items={items.slice(half)} /></div>
 }
