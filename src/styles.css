@@ -1,37 +1,36 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
 
 @theme {
-  --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-hand: 'Kalam', 'Segoe Print', cursive;
+  --font-sans: 'IBM Plex Sans Variable', 'Segoe UI', system-ui, sans-serif;
 
-  --color-ink: #1b1e33;
-  --color-ballpoint: #2340b8;
-  --color-ballpoint-dark: #1a3091;
-  --color-carbon: #f2c4d2;
-  --color-canary: #f4da62;
-  --color-stamp: #c2362b;
-  --color-rule: #d6dcef;
+  --color-ink: #0f1b2d;
+  --color-slate: #4a5a70;
+  --color-navy: #0c1a2e;
+  --color-navy-soft: #1b2c45;
+  --color-line: #dce3ec;
+  --color-mist: #f3f6fa;
+  --color-brand: #1257d6;
+  --color-brand-dark: #0d45ad;
 
-  /* Major-third type scale from 16px. */
-  --text-step-1: 1.25rem;
-  --text-step-2: 1.5625rem;
-  --text-step-3: 1.953rem;
-  --text-step-4: 2.441rem;
-  --text-step-5: 3.052rem;
-  --text-step-6: 3.815rem;
-  --text-step-7: 4.768rem;
+  /* The only two signals: money (or work) still out, and money in. */
+  --color-out: #955000;
+  --color-out-soft: #fdf1df;
+  --color-in: #0b6b43;
+  --color-in-soft: #e4f4ec;
 
-  --animate-stamp: stamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-title: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+}
 
-  @keyframes stamp {
-    from {
-      opacity: 0;
-      transform: scale(1.6) rotate(var(--stamp-turn, 0deg));
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) rotate(var(--stamp-turn, 0deg));
-    }
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
   }
 }
 
@@ -41,15 +40,23 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
   }
-  ::selection {
-    @apply bg-canary text-ink;
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
   }
   :focus-visible {
-    outline: 3px solid var(--color-ballpoint);
+    outline: 2px solid var(--color-brand);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: #fff;
+  }
+  button {
+    cursor: pointer;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -59,43 +66,21 @@
 }
 
 @layer components {
-  /* The faint blue lines of a receipt book. */
-  .ruled-paper {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--color-rule) 31px, var(--color-rule) 32px);
-  }
-
-  /* The torn edge where a sheet left the book. */
-  .perforated {
-    -webkit-mask: radial-gradient(circle at 0 8px, transparent 4px, #000 4.5px) 0 0 / 100% 16px repeat-y;
-    mask: radial-gradient(circle at 0 8px, transparent 4px, #000 4.5px) 0 0 / 100% 16px repeat-y;
-  }
-
-  /* Text links in running copy. */
   .text-link {
-    @apply font-semibold text-ballpoint underline decoration-2 underline-offset-4 hover:text-ballpoint-dark;
+    @apply font-medium text-brand underline decoration-1 underline-offset-4 hover:text-brand-dark hover:decoration-2;
   }
 
-  /* Long reading (legal pages). */
   .prose-site h2 {
-    @apply mt-12 text-step-2 font-bold;
-  }
-  .prose-site h3 {
-    @apply mt-8 text-step-1 font-semibold;
+    @apply mt-12 text-2xl tracking-tight;
   }
   .prose-site p,
   .prose-site ul {
-    @apply mt-4 max-w-[65ch] text-lg leading-relaxed text-ink/80;
+    @apply mt-4 text-slate;
   }
   .prose-site ul {
-    @apply list-disc pl-6;
+    @apply list-disc space-y-2 pl-5;
   }
-  .prose-site li + li {
-    @apply mt-2;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-stamp {
-      animation: none;
-    }
+  .prose-site strong {
+    @apply font-semibold text-ink;
   }
 }

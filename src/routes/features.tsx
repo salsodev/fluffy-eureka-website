@@ -1,154 +1,167 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AskOnWhatsApp, CreateStore } from '@/components/Action'
-import { PaperSlip } from '@/components/PaperSlip'
+import { Panel, Rows } from '@/components/Product'
+import type { Row } from '@/components/Product'
+import { PageTop, PilotBand } from '@/components/Section'
 import { pageHead } from '@/lib'
 
 export const Route = createFileRoute('/features')({
   head: () => pageHead(
     'Features',
-    'Order forms, confirmation calls, riders and couriers, delivery codes, cash hand-ins, stock, suppliers, marketers and team roles: everything DukaOps does, by the job it helps with.',
+    'Order forms, phone confirmation, rider and courier delivery, cash hand-ins, stock, purchasing, marketer results and staff roles in one system.',
     '/features',
   ),
   component: FeaturesPage,
 })
 
-type Group = {
-  job: string
+interface Area {
+  id: string
+  name: string
+  title: string
   lead: string
-  points: Array<string>
-  slip: { title: string; rows: Array<[string, string]>; tint?: 'white' | 'carbon' | 'canary' }
+  points: Array<{ name: string; text: string }>
+  panel: { title: string; note?: string; rows: Array<Row> }
 }
 
-const GROUPS: Array<Group> = [
+const AREAS: Array<Area> = [
   {
-    job: 'Selling',
-    lead: 'Take orders wherever your customers find you.',
+    id: 'orders', name: 'Orders', title: 'Take orders from every channel into one list',
+    lead: 'Orders from your forms, your online store and your staff are handled the same way from the moment they arrive.',
     points: [
-      'Order forms with their own links for your ads, bio and WhatsApp status, or placed on your website.',
-      'Delivery priced from the customer’s state, with free delivery above an amount if you want it.',
-      'Discount codes, automatic offers and bundle deals, limited to parts of the country if you like.',
-      'Card and transfer payments through your own Paystack, Flutterwave, Monnify or OPay account.',
-      'Orders from Shopify, WooCommerce and Wix arrive in the same list as the rest.',
+      { name: 'Order forms', text: 'Each form has its own link for ads and social pages, and can be placed on a website.' },
+      { name: 'Shipping prices', text: 'Set prices by state, by weight or by order amount, including free delivery above a figure you choose.' },
+      { name: 'Offers', text: 'Discount codes, automatic discounts and bundles, for the whole country or selected states.' },
+      { name: 'Online payment', text: 'Accept cards and transfers through your own Paystack, Flutterwave, Monnify or OPay account.' },
     ],
-    slip: { title: 'Today’s orders', rows: [['Chika Eze, Ikeja', '₦11,500'], ['Tunde Bello, Yaba', '₦7,000'], ['Grace Okon, Uyo', '₦23,000'], ['Femi Ade, Ibadan', '₦9,500']] },
+    panel: { title: 'Orders', note: 'Today', rows: [
+      { name: 'Chika Eze', detail: 'ORD-1042, Ikeja', value: '₦11,500', state: 'Awaiting confirmation', tone: 'out' },
+      { name: 'Grace Okon', detail: 'ORD-1041, Uyo', value: '₦23,000', state: 'Ready for delivery', tone: 'info' },
+      { name: 'Femi Adeyemi', detail: 'ORD-1039, Ibadan', value: '₦9,500', state: 'Delivered', tone: 'in' },
+    ] },
   },
   {
-    job: 'Confirming',
-    lead: 'Call before you pack, so fewer parcels come back.',
+    id: 'confirmation', name: 'Confirmation', title: 'Confirm before you pack',
+    lead: 'A short call before packing can save a wasted trip. DukaOps keeps the call list and every answer.',
     points: [
-      'One list of orders waiting for a call, with the customer’s number a tap away.',
-      'Confirmed, no answer or rejected, with what the customer said written down.',
-      'Or skip the call: orders can go straight through, or wait for a manager’s approval instead.',
+      { name: 'Call list', text: 'Every order waiting for a call, with the number ready to dial.' },
+      { name: 'Recorded answers', text: 'Confirmed, no answer or rejected, with a note of what the customer said.' },
+      { name: 'Your own rule', text: 'Send orders straight through, require a call, or require a manager’s approval.' },
+      { name: 'Stock set aside', text: 'Confirmed items are held for the order so they cannot be sold twice.' },
     ],
-    slip: { title: 'To call', tint: 'carbon', rows: [['0803 555 7500', 'confirmed'], ['0812 330 1188', 'no answer'], ['0706 991 2040', 'call back 4pm'], ['0905 114 7722', 'confirmed']] },
+    panel: { title: 'Confirmations', note: '3 waiting', rows: [
+      { name: 'Tunde Bello', detail: '2 attempts, last at 11:40 AM', state: 'No answer', tone: 'out' },
+      { name: 'Ngozi Umeh', detail: 'Not called yet', state: 'To call', tone: 'info' },
+      { name: 'Ibrahim Sani', detail: 'Not called yet', state: 'To call', tone: 'info' },
+    ] },
   },
   {
-    job: 'Delivering',
-    lead: 'Know which rider has which parcel, and what happened at the door.',
+    id: 'delivery', name: 'Delivery', title: 'See every parcel, and who has it',
+    lead: 'Send parcels with your own riders, local couriers or a Terminal Africa booking, and follow them all in one place.',
     points: [
-      'Hand parcels to your own riders, small courier companies or Terminal Africa bookings.',
-      'Riders and couriers get a parcel link on their phone. No app to install.',
-      'The customer gets a four-digit code. Without it, nobody can mark the parcel delivered.',
-      'Failed attempts are recorded with their reason, and returned parcels go back on the shelf.',
+      { name: 'No app for riders', text: 'Riders and couriers work from a link in their phone’s browser.' },
+      { name: 'Delivery codes', text: 'Riders close a delivery with a four-digit code sent to the customer. Staff can confirm without it only by giving a reason.' },
+      { name: 'Failed attempts', text: 'Each one is recorded with its reason, so the order can be tried again or returned.' },
+      { name: 'Courier comparison', text: 'Price lists by area and a 90-day record of how each courier has performed.' },
     ],
-    slip: { title: 'Musa’s parcels', rows: [['ORD-0012 Ikeja', 'delivered'], ['ORD-0015 Ojota', 'delivered'], ['ORD-0016 Maryland', 'not home'], ['ORD-0019 Ogba', 'on the way']] },
+    panel: { title: 'Dispatch', note: 'Lagos', rows: [
+      { name: 'SHP-2207', detail: 'Musa Bello, to Ikeja', state: 'Out for delivery', tone: 'info' },
+      { name: 'SHP-2205', detail: 'Swift Parcels, to Ibadan', state: 'Delivered', tone: 'in' },
+      { name: 'SHP-2201', detail: 'Blessing Udo, customer not home', state: 'Not delivered', tone: 'out' },
+    ] },
   },
   {
-    job: 'Collecting the money',
-    lead: 'Count the cash once, against a list.',
+    id: 'cash', name: 'Cash and profit', title: 'Account for every naira collected',
+    lead: 'Cash is recorded against the person carrying it at the moment of delivery, and stays there until your staff receive it.',
     points: [
-      'What each rider and courier holds, delivery by delivery, until it’s handed in.',
-      'A pay-in deadline for couriers, and a reminder when it’s passed.',
-      'Courier fees they kept are booked as delivery costs, so the profit stays honest.',
-      'Profit for any period: sales less the cost of goods, delivery, ad spend and expenses.',
+      { name: 'Balances by person', text: 'What each rider and courier holds, listed by delivery and by age.' },
+      { name: 'Pay-in deadlines', text: 'Set how long a courier may hold cash and be told when they pass it.' },
+      { name: 'Courier fees', text: 'Fees a courier keeps from the cash are booked as delivery costs.' },
+      { name: 'Real profit', text: 'Sales less cost of goods, delivery, advertising and other expenses, for any period.' },
     ],
-    slip: { title: 'Hand-in, Musa', tint: 'canary', rows: [['ORD-0012', '₦11,500'], ['ORD-0015', '₦8,000'], ['ORD-0021', '₦14,000'], ['Received', '₦33,500']] },
+    panel: { title: 'Hand-ins', note: 'Today', rows: [
+      { name: 'Tunde Ajayi', detail: '9 deliveries, 2:10 PM', value: '₦128,000', state: 'Received', tone: 'in' },
+      { name: 'Musa Bello', detail: '8 deliveries, 10:35 AM', value: '₦113,000', state: 'Received', tone: 'in' },
+      { name: 'Swift Parcels', detail: '7 deliveries, 3 days old', value: '₦84,000', state: 'Overdue', tone: 'out' },
+    ] },
   },
   {
-    job: 'Stock and buying',
-    lead: 'Never sell what you don’t have.',
+    id: 'stock', name: 'Stock and buying', title: 'Keep stock right at every location',
+    lead: 'Sales, returns, transfers and deliveries from suppliers all update the same count.',
     points: [
-      'Products with sizes and colours; every combination has its own stock.',
-      'Stock at each shop or store, with transfers between them and agents in other towns.',
-      'Purchase orders to suppliers, goods received, and a list of what needs reordering.',
-      'Batches and expiry dates for food, drinks and cosmetics, with the soonest sold first.',
+      { name: 'Variants', text: 'Each size and colour has its own price, SKU and stock.' },
+      { name: 'Locations', text: 'Separate stock for each shop, store and out-of-town agent, with transfers between them.' },
+      { name: 'Purchasing', text: 'Raise purchase orders, receive goods against them, and see what needs reordering.' },
+      { name: 'Expiry dates', text: 'Track batches for food, cosmetics and medicine. The soonest to expire is sold first.' },
     ],
-    slip: { title: 'Low on stock', rows: [['Ankara tee, small', '3 left'], ['Ankara tee, large', '1 left'], ['Hair oil 100ml', '6 left'], ['Shea butter', 'reorder']] },
+    panel: { title: 'Inventory', note: 'Main location', rows: [
+      { name: 'Ankara tee, small', detail: '2 set aside', value: '48', state: 'In stock', tone: 'in' },
+      { name: 'Shea butter, 250 ml', detail: '20 on the way', value: '6', state: 'Low', tone: 'out' },
+      { name: 'Hair oil, 100 ml', detail: 'Nothing on order', value: '0', state: 'Out of stock', tone: 'plain' },
+    ] },
   },
   {
-    job: 'Your marketers',
-    lead: 'Pay marketers for the results you can see.',
+    id: 'marketers', name: 'Marketers', title: 'Pay marketers on delivered orders',
+    lead: 'Results are counted from the orders themselves, so commission is not based on a screenshot.',
     points: [
-      'Each campaign has its own link, and the orders it brings are counted for it.',
-      'Ad spend needs proof and someone else’s approval when the store pays for ads.',
-      'Marketers can claim an order they brought; a manager accepts or declines it.',
-      'Pay per delivered order or by percentage, with payouts the marketer confirms they received.',
+      { name: 'Campaign links', text: 'Every campaign has its own link, and its orders are counted automatically.' },
+      { name: 'Ad spend', text: 'When the store pays for ads, spend needs proof and a manager’s approval before it counts.' },
+      { name: 'Claims', text: 'A marketer can claim an order with evidence. A manager reviews it and decides.' },
+      { name: 'Commission', text: 'A fixed amount or a percentage per delivered order, with payouts the marketer confirms.' },
     ],
-    slip: { title: 'December promo', tint: 'carbon', rows: [['Ad spend', '₦40,000'], ['Orders', '31'], ['Delivered', '24'], ['Cost per delivered', '₦1,667']] },
+    panel: { title: 'December promo', note: 'Seyi Martins', rows: [
+      { name: 'Ad spend', detail: 'Approved', value: '₦40,000' },
+      { name: 'Orders', detail: '24 delivered', value: '31' },
+      { name: 'Cost per delivered order', value: '₦1,667' },
+    ] },
   },
   {
-    job: 'Your team',
-    lead: 'Everyone sees their part, and no more.',
+    id: 'team', name: 'Team', title: 'Give each person the access their job needs',
+    lead: 'Start from a built-in role or create your own, then choose the locations each person works at.',
     points: [
-      'Roles you set yourself, from built-in starting points.',
-      'Staff work at the locations you choose.',
-      'An activity log of who did what, and when.',
-      'Two-step sign-in for the whole team, or for chosen people.',
+      { name: 'Roles', text: 'Decide who can confirm orders, record cash, approve spend or change settings.' },
+      { name: 'Locations', text: 'Limit staff to the shops or stores where they work.' },
+      { name: 'Two-step sign-in', text: 'Require it for everyone, or only for the people who handle money.' },
+      { name: 'Activity log', text: 'See who did what and when, across the whole store.' },
     ],
-    slip: { title: 'Team', rows: [['Ada', 'owner'], ['Bisi', 'calls'], ['Kunle', 'packing, Ikeja'], ['Seyi', 'marketer']] },
+    panel: { title: 'Team', note: '4 people', rows: [
+      { name: 'Ada Okafor', detail: 'All locations', state: 'Owner' },
+      { name: 'Bisi Alade', detail: 'All locations', state: 'Call desk' },
+      { name: 'Kunle Ojo', detail: 'Main location', state: 'Packing' },
+      { name: 'Seyi Martins', detail: 'Own campaigns only', state: 'Marketer' },
+    ] },
   },
 ]
 
 function FeaturesPage() {
   return (
     <>
-      <header className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
-        <h1 className="max-w-4xl text-step-5 leading-none font-black tracking-tight text-balance sm:text-step-6">
-          Everything between the ad and the cash.
-        </h1>
-        <p className="mt-7 max-w-[56ch] text-step-1 leading-relaxed text-ink/75">
-          DukaOps is organised around the jobs your team already does every day. Here is what it does for each one.
-        </p>
-        <nav aria-label="Jobs on this page" className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-          {GROUPS.map((group) => (
-            <a key={group.job} href={`#${slug(group.job)}`} className="text-lg font-semibold text-ballpoint underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ballpoint">{group.job}</a>
-          ))}
+      <PageTop title="One system for the whole pay-on-delivery cycle." lead="DukaOps covers each stage of an order and the stock, people and money behind it. Use all of it, or begin with orders and delivery." />
+
+      <div className="border-t border-line">
+      <div className="wrap grid gap-14 lg:grid-cols-[11rem_1fr] lg:gap-20">
+        <nav aria-label="Features on this page" className="hidden lg:block">
+          <ul className="sticky top-16 space-y-3 py-20">
+            {AREAS.map((area) => <li key={area.id}><a href={`#${area.id}`} className="text-slate hover:text-brand">{area.name}</a></li>)}
+          </ul>
         </nav>
-      </header>
 
-      {GROUPS.map((group, index) => (
-        <section key={group.job} id={slug(group.job)} className="scroll-mt-20 border-t border-rule">
-          <div className={`mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-24 ${index % 2 === 1 ? 'lg:[&>figure]:order-first' : ''}`}>
-            <div>
-              <h2 className="text-step-4 leading-tight font-extrabold tracking-tight">{group.job}</h2>
-              <p className="mt-3 text-step-1 font-semibold text-ink/85">{group.lead}</p>
-              <ul className="mt-7 space-y-3.5">
-                {group.points.map((point) => (
-                  <li key={point} className="max-w-[56ch] border-l-3 border-rule pl-4 text-lg leading-relaxed text-ink/80">{point}</li>
+        <div className="divide-y divide-line">
+          {AREAS.map((area) => (
+            <section key={area.id} id={area.id} className="scroll-mt-16 py-16 lg:py-20">
+              <h2 className="max-w-2xl text-title leading-[1.12] tracking-tight">{area.title}</h2>
+              <p className="mt-4 max-w-2xl text-lead text-slate">{area.lead}</p>
+              <div className="mt-10"><Panel {...area.panel} label={`${area.panel.title} in DukaOps, with example data`}><Rows rows={area.panel.rows} /></Panel></div>
+              <dl className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+                {area.points.map((point) => (
+                  <div key={point.name}><dt className="font-semibold">{point.name}</dt><dd className="mt-1 text-slate">{point.text}</dd></div>
                 ))}
-              </ul>
-            </div>
-            <PaperSlip {...group.slip} tilt={index % 2 === 0 ? 'right' : 'left'} className="mx-auto" />
-          </div>
-        </section>
-      ))}
-
-      <section className="border-t-2 border-ink">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="max-w-2xl text-step-4 leading-[1.1] font-extrabold tracking-tight text-balance">Try it with your own orders.</h2>
-            <p className="mt-4 max-w-[52ch] text-lg text-ink/75">Free for founding stores. Setting up asks for your store, your first location, and how you confirm and deliver.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-            <CreateStore />
-            <AskOnWhatsApp />
-          </div>
+              </dl>
+            </section>
+          ))}
         </div>
-      </section>
+      </div>
+      </div>
+
+      <PilotBand />
     </>
   )
-}
-
-function slug(text: string) {
-  return text.toLowerCase().replace(/[^a-z]+/g, '-')
 }

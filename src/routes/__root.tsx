@@ -4,8 +4,6 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import appCss from '../styles.css?url'
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap'
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -15,9 +13,6 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      { rel: 'stylesheet', href: FONTS },
       { rel: 'stylesheet', href: appCss },
     ],
   }),
@@ -46,10 +41,10 @@ function Document({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <h1 className="text-step-5 font-black tracking-tight">This page isn’t here.</h1>
-      <p className="mt-5 max-w-xl text-lg text-ink/75">The address may have a typo, or the page has moved.</p>
-      <Link to="/" className="text-link mt-8 inline-block text-lg">Go to the home page</Link>
+    <div className="wrap py-28">
+      <h1 className="text-title tracking-tight">Page not found</h1>
+      <p className="mt-4 max-w-xl text-lead text-slate">The address may be mistyped, or the page may have moved.</p>
+      <Link to="/" className="text-link mt-8 inline-block">Go to the home page</Link>
     </div>
   )
 }

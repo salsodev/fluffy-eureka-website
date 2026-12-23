@@ -1,24 +1,22 @@
 import type { ReactNode } from 'react'
-import { MessageCircle } from 'lucide-react'
 import { site, whatsappLink } from '@/site.config'
 import { cn } from '@/lib'
 
-const base = 'inline-flex h-13 items-center justify-center gap-2 rounded-md px-7 text-lg font-bold transition-colors'
+const base = 'inline-flex h-12 items-center justify-center rounded-md px-6 text-base font-semibold transition-colors'
 
-/** The one main action everywhere: start a store in the app. */
-export function CreateStore({ tone = 'ballpoint', className, children = 'Create your store' }: { tone?: 'ballpoint' | 'ink'; className?: string; children?: ReactNode }) {
+/** The main action everywhere: open a store in the app. */
+export function CreateStore({ inverse, className }: { inverse?: boolean; className?: string }) {
   return (
-    <a href={site.signUpUrl} className={cn(base, tone === 'ink' ? 'bg-ink text-white hover:bg-ink/85' : 'bg-ballpoint text-white hover:bg-ballpoint-dark', className)}>
-      {children}
+    <a href={site.signUpUrl} className={cn(base, inverse ? 'bg-white text-navy hover:bg-mist' : 'bg-brand text-white hover:bg-brand-dark', className)}>
+      Create your store
     </a>
   )
 }
 
 /** The second action: a person on WhatsApp. */
-export function AskOnWhatsApp({ message, className, children = 'Ask us on WhatsApp' }: { message?: string; className?: string; children?: ReactNode }) {
+export function AskOnWhatsApp({ message, inverse, className, children = 'Ask us on WhatsApp' }: { message?: string; inverse?: boolean; className?: string; children?: ReactNode }) {
   return (
-    <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className={cn('inline-flex items-center gap-2 text-lg font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-ballpoint', className)}>
-      <MessageCircle className="h-5 w-5" aria-hidden />
+    <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className={cn(base, 'border', inverse ? 'border-white/35 text-white hover:border-white' : 'border-line bg-white text-ink hover:border-slate', className)}>
       {children}
     </a>
   )

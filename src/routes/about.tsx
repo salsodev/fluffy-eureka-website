@@ -1,68 +1,45 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AskOnWhatsApp, CreateStore } from '@/components/Action'
+import { PageTop, PilotBand } from '@/components/Section'
 import { pageHead } from '@/lib'
 
 export const Route = createFileRoute('/about')({
-  head: () => pageHead('About', 'Why DukaOps exists: pay on delivery runs on trust, and trust needs proof.', '/about'),
+  head: () => pageHead('About', 'DukaOps gives pay-on-delivery stores a dependable record of every order, handover and payment.', '/about'),
   component: AboutPage,
 })
 
-const BELIEFS = [
-  {
-    title: 'Proof, not trust.',
-    text: 'Good riders and honest marketers lose nothing when their work is written down. Everyone else stops being a mystery.',
-  },
-  {
-    title: 'Plain words.',
-    text: 'If a screen needs a training session, it’s our fault. DukaOps says “order item”, not “line”, and “handed in”, not “remitted”.',
-  },
-  {
-    title: 'Built with the stores that use it.',
-    text: 'Founding stores talk to us directly. What gets in their way is what we build next.',
-  },
+const PRINCIPLES = [
+  { name: 'Records before opinions', text: 'When an order goes wrong, the answer should be in the system: who had it, when, and what they reported.' },
+  { name: 'Checks that protect honest people', text: 'A second confirmation settles disputes quickly, and shows that good riders and marketers did their work.' },
+  { name: 'Plain language', text: 'Screens use the words a store already uses, so new staff can learn them quickly.' },
+  { name: 'Your business stays yours', text: 'You connect your own payment and courier accounts, and you can export your records. We never hold your money.' },
 ]
 
 function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-14 pb-24 sm:px-8 lg:pt-20">
-      <h1 className="max-w-4xl text-step-5 leading-none font-black tracking-tight text-balance sm:text-step-6">
-        Pay on delivery runs on trust. Trust needs proof.
-      </h1>
+    <>
+      <PageTop title="We build the operating record for pay-on-delivery stores." lead="Customers in Nigeria often prefer to pay when they receive their order. DukaOps makes that dependable for the store on the other side of the sale." />
 
-      <div className="mt-12 max-w-[62ch] space-y-6 text-step-1 leading-relaxed text-ink/80">
-        <p>
-          Most online shopping in Nigeria is paid for at the door. Customers like it because they see what they bought before they pay. Sellers live with what it costs them: orders that are never confirmed, parcels that come back, and cash that takes days to come home.
-        </p>
-        <p>
-          Every one of those losses happens between two people. An order passes from the ad to the person who calls, to the packer, to the rider, to the customer, and back to you as cash. When nobody writes the handovers down, nobody can say where it went wrong.
-        </p>
-        <p>
-          DukaOps writes them down. Not to catch anyone out, but so the business can grow past the point where the owner checks everything personally.
-        </p>
-      </div>
-
-      <section className="mt-20 border-t-2 border-ink pt-12">
-        <h2 className="text-step-4 font-extrabold tracking-tight">What we believe</h2>
-        <dl className="mt-10 grid gap-10 md:grid-cols-3">
-          {BELIEFS.map((belief) => (
-            <div key={belief.title}>
-              <dt className="text-step-2 font-bold">{belief.title}</dt>
-              <dd className="mt-3 text-lg leading-relaxed text-ink/75">{belief.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="mt-20 flex flex-col items-start gap-8 rounded-sm bg-canary px-7 py-12 sm:px-12 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h2 className="max-w-xl text-step-4 leading-tight font-extrabold tracking-tight">Become a founding store.</h2>
-          <p className="mt-4 max-w-[50ch] text-lg leading-relaxed">Free while we pilot, with a person on WhatsApp and a say in what we build.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-          <CreateStore tone="ink" />
-          <AskOnWhatsApp message="Hi DukaOps, I’d like to be a founding store." />
+      <section className="border-t border-line">
+        <div className="wrap grid gap-8 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-24">
+          <h2 className="text-title leading-[1.12] tracking-tight">Why DukaOps exists</h2>
+          <div className="max-w-prose space-y-5 text-lead text-slate">
+            <p>A pay-on-delivery sale is only complete when the cash reaches the store. Before that, the order depends on a marketer, a call agent, a packer and a rider, each with a part of the picture.</p>
+            <p>Many stores hold that picture together with chats, notebooks and the owner’s memory. It works at ten orders a day. It becomes hard to manage at a hundred.</p>
+            <p>DukaOps keeps one record that everyone adds to as they work. The owner can see the state of the business without calling round for it, and the team can act on the same facts.</p>
+          </div>
         </div>
       </section>
-    </div>
+
+      <section className="border-t border-line bg-mist">
+        <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-24">
+          <h2 className="text-title leading-[1.12] tracking-tight">How we work</h2>
+          <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+            {PRINCIPLES.map((item) => <div key={item.name}><dt className="text-lg font-semibold">{item.name}</dt><dd className="mt-2 text-slate">{item.text}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <PilotBand />
+    </>
   )
 }

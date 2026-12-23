@@ -41,7 +41,7 @@ export const Route = createFileRoute('/privacy')({
       <p>Under the Nigeria Data Protection Act 2023 you can ask to see, correct, export or delete your information, and object to how it’s used. Write to {site.email}. If a customer of a store asks us, we will pass the request to that store. You may also complain to the Nigeria Data Protection Commission.</p>
 
       <h2>This website</h2>
-      <p>This website has no analytics or advertising trackers. It loads its typefaces from Google Fonts, which receives your device’s network address when a page loads. See <a href="/cookies" className="text-link">cookies</a>.</p>
+      <p>This website has no analytics or advertising trackers. Everything on it is served from our own hosting. See <a href="/cookies" className="text-link">cookies</a>.</p>
     </LegalPage>
   ),
 })

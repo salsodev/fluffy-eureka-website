@@ -7,7 +7,7 @@ export const Route = createFileRoute('/cookies')({
   component: () => (
     <LegalPage title="Cookies" lead="The few things DukaOps keeps in your browser, and why. There are no advertising or tracking cookies.">
       <h2>On this website</h2>
-      <p>This website sets no cookies of its own and uses no analytics. Its typefaces load from Google Fonts.</p>
+      <p>This website sets no cookies of its own and uses no analytics.</p>
 
       <h2>In the DukaOps app</h2>
       <ul>
