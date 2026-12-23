@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Boxes, ClipboardList, LayoutDashboard, Megaphone, Package, ShoppingCart, Truck, Users, Wallet } from 'lucide-react'
 import { cn } from '@/lib'
+import { CountUp } from './motion'
 
 /*
  * Renderings of DukaOps's own screens, with example data. They use the
@@ -12,12 +13,12 @@ export type Tone = 'in' | 'out' | 'info' | 'plain'
 const TONES: Record<Tone, string> = {
   in: 'bg-in-soft text-in',
   out: 'bg-out-soft text-out',
-  info: 'bg-brand/10 text-brand-dark',
-  plain: 'bg-mist text-slate',
+  info: 'bg-sky text-cobalt-dark',
+  plain: 'bg-lilac text-ink',
 }
 
 export function Badge({ tone = 'plain', children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={cn('inline-flex shrink-0 items-center rounded px-2 py-0.5 text-[0.8125rem] font-medium whitespace-nowrap', TONES[tone])}>{children}</span>
+  return <span className={cn('inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold whitespace-nowrap', TONES[tone])}>{children}</span>
 }
 
 const NAV = [
@@ -35,13 +36,13 @@ const NAV = [
 /** The app's window: its menu beside one screen. */
 export function AppWindow({ active, label, children }: { active: string; label: string; children: ReactNode }) {
   return (
-    <figure aria-label={label} className="overflow-hidden rounded-lg border border-line bg-white shadow-[0_24px_60px_-28px_rgb(12_26_46/0.35)] md:grid md:grid-cols-[13rem_1fr]">
-      <div className="hidden bg-navy px-3 py-5 text-sm text-white/70 md:block" aria-hidden>
+    <figure aria-label={label} className="overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-[0_40px_80px_-40px_rgb(23_20_47/0.6)] md:grid md:grid-cols-[13rem_1fr]">
+      <div className="hidden bg-ink px-3 py-6 text-sm text-white/70 md:block" aria-hidden>
         <p className="flex items-center gap-2 px-2 pb-5 text-base font-semibold text-white">
-          <span className="flex h-6 w-6 items-center justify-center rounded bg-brand"><Boxes className="h-3.5 w-3.5" /></span>DukaOps
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-cobalt"><Boxes className="h-3.5 w-3.5" /></span>DukaOps
         </p>
         {NAV.map((item) => (
-          <p key={item.label} className={cn('flex items-center gap-2.5 rounded-md px-2 py-2', item.label === active && 'bg-navy-soft font-medium text-white')}>
+          <p key={item.label} className={cn('flex items-center gap-2.5 rounded-md px-2 py-2', item.label === active && 'bg-white/12 font-medium text-white')}>
             <item.icon className="h-4 w-4" />{item.label}
           </p>
         ))}
@@ -54,10 +55,10 @@ export function AppWindow({ active, label, children }: { active: string; label: 
 /** One panel of a screen, on its own. */
 export function Panel({ title, note, label, children }: { title: string; note?: ReactNode; label: string; children: ReactNode }) {
   return (
-    <figure aria-label={label} className="overflow-hidden rounded-lg border border-line bg-white text-[0.9375rem] leading-normal">
-      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line bg-mist px-5 py-3.5">
-        <span className="font-semibold">{title}</span>
-        {note && <span className="text-sm text-slate">{note}</span>}
+    <figure aria-label={label} className="overflow-hidden rounded-3xl bg-white text-[0.9375rem] leading-normal shadow-[0_30px_60px_-34px_rgb(23_20_47/0.55)]">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-4">
+        <span className="font-display text-lg font-bold">{title}</span>
+        {note && <span className="text-sm text-soft">{note}</span>}
       </figcaption>
       {children}
     </figure>
@@ -74,7 +75,7 @@ export function Rows({ rows, flush }: { rows: Array<Row>; flush?: boolean }) {
         <li key={row.name} className={cn('flex items-center justify-between gap-4 py-3.5', !flush && 'px-5')}>
           <span className="min-w-0">
             <span className="block truncate font-medium">{row.name}</span>
-            {row.detail && <span className="block text-sm text-slate">{row.detail}</span>}
+            {row.detail && <span className="block text-sm text-soft">{row.detail}</span>}
           </span>
           <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
             {row.value && <span className="font-medium tabular-nums">{row.value}</span>}
@@ -98,11 +99,11 @@ export function CashScreen() {
   return (
     <AppWindow active="Finance" label="DukaOps showing cash held by each rider and courier, with example data">
       <div className="p-5 sm:p-7">
-        <p className="text-xl font-semibold tracking-tight">Cash with agents and couriers</p>
+        <p className="font-display text-2xl font-bold tracking-tight">Cash with agents and couriers</p>
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-3">
-          <div><dt className="text-sm text-slate">Still held</dt><dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-out sm:text-3xl">₦186,500</dd></div>
-          <div><dt className="text-sm text-slate">Handed in today</dt><dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-in sm:text-3xl">₦241,000</dd></div>
-          <div className="hidden sm:block"><dt className="text-sm text-slate">Holding cash</dt><dd className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">3</dd></div>
+          <div><dt className="text-sm text-soft">Still held</dt><dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-out sm:text-4xl"><CountUp to={186500} /></dd></div>
+          <div><dt className="text-sm text-soft">Handed in today</dt><dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-in sm:text-4xl"><CountUp to={241000} /></dd></div>
+          <div className="hidden sm:block"><dt className="text-sm text-soft">Holding cash</dt><dd className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">3</dd></div>
         </dl>
         <Rows rows={HOLDERS} flush />
       </div>

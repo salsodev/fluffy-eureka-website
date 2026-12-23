@@ -27,7 +27,7 @@ function Document({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">
           Skip to the content
         </a>
         <SiteHeader />
@@ -43,7 +43,7 @@ function NotFound() {
   return (
     <div className="wrap py-28">
       <h1 className="text-title tracking-tight">Page not found</h1>
-      <p className="mt-4 max-w-xl text-lead text-slate">The address may be mistyped, or the page may have moved.</p>
+      <p className="mt-4 max-w-xl text-lead text-soft">The address may be mistyped, or the page may have moved.</p>
       <Link to="/" className="text-link mt-8 inline-block">Go to the home page</Link>
     </div>
   )

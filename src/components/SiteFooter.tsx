@@ -8,7 +8,7 @@ const link = 'text-white/70 hover:text-white'
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="text-base font-semibold text-white">{title}</h2>
+      <h2 className="font-sans text-base font-semibold text-white">{title}</h2>
       <ul className="mt-4 space-y-2.5">{children}</ul>
     </div>
   )
@@ -16,11 +16,11 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 
 export function SiteFooter() {
   return (
-    <footer className="on-navy border-t border-white/10 bg-navy text-white">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
+    <footer className="on-dark bg-ink text-white">
+      <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
         <div>
           <Link to="/" aria-label="DukaOps home"><Wordmark inverse /></Link>
-          <p className="mt-4 max-w-xs text-white/70">Order, delivery and cash control for stores that sell on pay on delivery.</p>
+          <p className="mt-4 max-w-xs text-white/70">For stores that sell first and get paid at the door.</p>
         </div>
         <Column title="Product">
           <li><Link to="/features" className={link}>Features</Link></li>

@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Panel, Rows } from '@/components/Product'
 import type { Row } from '@/components/Product'
+import { Reveal } from '@/components/motion'
+import { Photo } from '@/components/Photo'
 import { PageTop, PilotBand } from '@/components/Section'
-import { pageHead } from '@/lib'
+import { cn, pageHead } from '@/lib'
+import type { PhotoName } from '@/photos'
 
 export const Route = createFileRoute('/features')({
   head: () => pageHead(
@@ -16,6 +19,9 @@ export const Route = createFileRoute('/features')({
 interface Area {
   id: string
   name: string
+  photo: PhotoName
+  alt: string
+  tint: string
   title: string
   lead: string
   points: Array<{ name: string; text: string }>
@@ -24,8 +30,9 @@ interface Area {
 
 const AREAS: Array<Area> = [
   {
-    id: 'orders', name: 'Orders', title: 'Take orders from every channel into one list',
-    lead: 'Orders from your forms, your online store and your staff are handled the same way from the moment they arrive.',
+    id: 'orders', name: 'Orders', photo: 'order', alt: 'A customer smiling at her phone', tint: 'bg-sky',
+    title: 'Every order in one place, wherever it came from',
+    lead: 'Your form, your online store or a chat with your staff: they all land in the same list.',
     points: [
       { name: 'Order forms', text: 'Each form has its own link for ads and social pages, and can be placed on a website.' },
       { name: 'Shipping prices', text: 'Set prices by state, by weight or by order amount, including free delivery above a figure you choose.' },
@@ -39,8 +46,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'confirmation', name: 'Confirmation', title: 'Confirm before you pack',
-    lead: 'A short call before packing can save a wasted trip. DukaOps keeps the call list and every answer.',
+    id: 'confirmation', name: 'Confirmation', photo: 'call', alt: 'A call agent in a headset, laughing', tint: 'bg-peach',
+    title: 'A quick call saves a long trip',
+    lead: 'See who to call, what they said last time, and what to do next.',
     points: [
       { name: 'Call list', text: 'Every order waiting for a call, with the number ready to dial.' },
       { name: 'Recorded answers', text: 'Confirmed, no answer or rejected, with a note of what the customer said.' },
@@ -54,8 +62,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'delivery', name: 'Delivery', title: 'See every parcel, and who has it',
-    lead: 'Send parcels with your own riders, local couriers or a Terminal Africa booking, and follow them all in one place.',
+    id: 'delivery', name: 'Delivery', photo: 'ride', alt: 'A delivery rider on a motorbike holding a parcel', tint: 'bg-butter',
+    title: 'Know who has the parcel right now',
+    lead: 'Your own riders, a small courier or a Terminal Africa booking, all followed the same way.',
     points: [
       { name: 'No app for riders', text: 'Riders and couriers work from a link in their phone’s browser.' },
       { name: 'Delivery codes', text: 'Riders close a delivery with a four-digit code sent to the customer. Staff can confirm without it only by giving a reason.' },
@@ -69,8 +78,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'cash', name: 'Cash and profit', title: 'Account for every naira collected',
-    lead: 'Cash is recorded against the person carrying it at the moment of delivery, and stays there until your staff receive it.',
+    id: 'cash', name: 'Cash and profit', photo: 'owner', alt: 'A store owner smiling at her laptop', tint: 'bg-mint',
+    title: 'Bring all the money home',
+    lead: 'The moment a rider collects, the amount sits against their name until you receive it.',
     points: [
       { name: 'Balances by person', text: 'What each rider and courier holds, listed by delivery and by age.' },
       { name: 'Pay-in deadlines', text: 'Set how long a courier may hold cash and be told when they pass it.' },
@@ -84,8 +94,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'stock', name: 'Stock and buying', title: 'Keep stock right at every location',
-    lead: 'Sales, returns, transfers and deliveries from suppliers all update the same count.',
+    id: 'stock', name: 'Stock and buying', photo: 'pack', alt: 'A man packing a parcel', tint: 'bg-lilac',
+    title: 'Only sell what you really have',
+    lead: 'Sales, returns, transfers and new deliveries all change the same count.',
     points: [
       { name: 'Variants', text: 'Each size and colour has its own price, SKU and stock.' },
       { name: 'Locations', text: 'Separate stock for each shop, store and out-of-town agent, with transfers between them.' },
@@ -99,8 +110,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'marketers', name: 'Marketers', title: 'Pay marketers on delivered orders',
-    lead: 'Results are counted from the orders themselves, so commission is not based on a screenshot.',
+    id: 'marketers', name: 'Marketers', photo: 'desk', alt: 'A woman on a phone call at her desk', tint: 'bg-sky',
+    title: 'Pay marketers for orders that landed',
+    lead: 'Results come from the orders themselves, so nobody has to take a screenshot’s word for it.',
     points: [
       { name: 'Campaign links', text: 'Every campaign has its own link, and its orders are counted automatically.' },
       { name: 'Ad spend', text: 'When the store pays for ads, spend needs proof and a manager’s approval before it counts.' },
@@ -114,8 +126,9 @@ const AREAS: Array<Area> = [
     ] },
   },
   {
-    id: 'team', name: 'Team', title: 'Give each person the access their job needs',
-    lead: 'Start from a built-in role or create your own, then choose the locations each person works at.',
+    id: 'team', name: 'Team', photo: 'fashion', alt: 'A smiling trader in her stall', tint: 'bg-peach',
+    title: 'Trust your team with the right things',
+    lead: 'Everyone gets the screens their job needs, at the locations where they work.',
     points: [
       { name: 'Roles', text: 'Decide who can confirm orders, record cash, approve spend or change settings.' },
       { name: 'Locations', text: 'Limit staff to the shops or stores where they work.' },
@@ -134,31 +147,33 @@ const AREAS: Array<Area> = [
 function FeaturesPage() {
   return (
     <>
-      <PageTop title="One system for the whole pay-on-delivery cycle." lead="DukaOps covers each stage of an order and the stock, people and money behind it. Use all of it, or begin with orders and delivery." />
+      <PageTop tint="bg-marigold" title="Less chasing. More selling." lead="Here is what DukaOps does for each person in your store, from the first order to the last naira." />
 
-      <div className="border-t border-line">
-      <div className="wrap grid gap-14 lg:grid-cols-[11rem_1fr] lg:gap-20">
-        <nav aria-label="Features on this page" className="hidden lg:block">
-          <ul className="sticky top-16 space-y-3 py-20">
-            {AREAS.map((area) => <li key={area.id}><a href={`#${area.id}`} className="text-slate hover:text-brand">{area.name}</a></li>)}
-          </ul>
-        </nav>
+      <nav aria-label="Features on this page" className="wrap mt-8 flex flex-wrap gap-2.5">
+        {AREAS.map((area) => <a key={area.id} href={`#${area.id}`} className={cn('rounded-full px-5 py-2.5 font-semibold transition-transform hover:-translate-y-0.5', area.tint)}>{area.name}</a>)}
+      </nav>
 
-        <div className="divide-y divide-line">
-          {AREAS.map((area) => (
-            <section key={area.id} id={area.id} className="scroll-mt-16 py-16 lg:py-20">
-              <h2 className="max-w-2xl text-title leading-[1.12] tracking-tight">{area.title}</h2>
-              <p className="mt-4 max-w-2xl text-lead text-slate">{area.lead}</p>
-              <div className="mt-10"><Panel {...area.panel} label={`${area.panel.title} in DukaOps, with example data`}><Rows rows={area.panel.rows} /></Panel></div>
-              <dl className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2">
-                {area.points.map((point) => (
-                  <div key={point.name}><dt className="font-semibold">{point.name}</dt><dd className="mt-1 text-slate">{point.text}</dd></div>
-                ))}
-              </dl>
+      <div className="wrap space-y-28 py-24 lg:space-y-40 lg:py-32">
+        {AREAS.map((area, index) => {
+          const flip = index % 2 === 1
+          return (
+            <section key={area.id} id={area.id} className="grid scroll-mt-28 items-center gap-12 lg:grid-cols-2 lg:gap-24">
+              <Reveal from={flip ? 'right' : 'left'} className={cn('relative pb-24 sm:pb-20', flip && 'lg:order-2')}>
+                <div className={cn('aspect-[5/6] overflow-hidden sm:aspect-square rounded-[2rem]', area.tint)}><Photo name={area.photo} alt={area.alt} className="object-[50%_15%]" /></div>
+                <div className={cn('absolute bottom-0 w-[92%] sm:w-[84%]', flip ? 'left-0 sm:-left-6' : 'right-0 sm:-right-6')}>
+                  <Panel {...area.panel} label={`${area.panel.title} in DukaOps, with example data`}><Rows rows={area.panel.rows.slice(0, 3)} /></Panel>
+                </div>
+              </Reveal>
+              <Reveal>
+                <h2 className="text-title leading-[1.02] tracking-[-0.025em]">{area.title}</h2>
+                <p className="mt-5 text-lead text-soft">{area.lead}</p>
+                <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                  {area.points.map((point) => <div key={point.name}><dt className="text-lg font-semibold">{point.name}</dt><dd className="mt-1 leading-normal text-soft">{point.text}</dd></div>)}
+                </dl>
+              </Reveal>
             </section>
-          ))}
-        </div>
-      </div>
+          )
+        })}
       </div>
 
       <PilotBand />

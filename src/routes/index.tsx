@@ -1,154 +1,113 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { AskOnWhatsApp, CreateStore } from '@/components/Action'
+import { Excuses } from '@/components/Excuses'
 import { Faq } from '@/components/Faq'
-import { OrderWalkthrough } from '@/components/OrderWalkthrough'
+import { HeroScene } from '@/components/HeroScene'
+import { Reveal } from '@/components/motion'
+import { OrderRoute } from '@/components/OrderRoute'
+import { Photo } from '@/components/Photo'
 import { CashScreen } from '@/components/Product'
 import { Heading, PilotBand } from '@/components/Section'
 import { pageHead } from '@/lib'
+import type { PhotoName } from '@/photos'
 
 export const Route = createFileRoute('/')({
   head: () => pageHead(
-    'DukaOps: order, delivery and cash control for pay-on-delivery stores',
-    'DukaOps tracks every pay-on-delivery order from confirmation to cash hand-in, with stock, riders, couriers and marketers in one system. Built for stores in Nigeria.',
+    'DukaOps: from “I’ll take it” to cash in hand',
+    'DukaOps helps Nigerian stores that sell on pay on delivery confirm, deliver and collect on every order, and see who is holding the parcel and the cash.',
     '/',
   ),
   component: HomePage,
 })
 
-const GAPS = [
-  { problem: 'Orders go unconfirmed', cost: 'New orders sit in chats and inboxes until the customer has bought elsewhere.', answer: 'One call list for every new order. Unanswered calls stay on it until someone gets through.' },
-  { problem: 'Deliveries fail without a reason', cost: 'Parcels come back and nobody can say who tried, or what went wrong.', answer: 'Every attempt is recorded with its reason, and returned items are counted back into stock.' },
-  { problem: 'Cash stays with riders', cost: 'You learn how much is outstanding only when you sit down to count it.', answer: 'A running balance for each rider and courier, delivery by delivery, until it is handed in.' },
-  { problem: 'Ad results go unchecked', cost: 'Marketers are paid on figures they reported themselves.', answer: 'Orders are counted from each campaign’s own link, and claimed spend needs proof and approval.' },
-]
-
-const CHECKS = [
-  { report: 'Order delivered', by: 'Rider or courier', check: 'The customer’s four-digit code' },
-  { report: 'Cash collected', by: 'Rider or courier', check: 'A hand-in recorded by your staff' },
-  { report: 'Ad spend', by: 'Marketer', check: 'Proof of spend and a manager’s approval' },
-  { report: 'Order brought in', by: 'Marketer', check: 'The campaign link, or a manager’s decision' },
-  { report: 'Commission paid', by: 'Manager', check: 'The marketer confirms receiving it' },
-]
-
-const AREAS = [
-  { area: 'Selling', items: ['Order forms for ads, social pages and websites', 'Shipping prices by state', 'Discount codes and bundle offers', 'Returns and refunds'] },
-  { area: 'Stock and buying', items: ['Stock at every location', 'Transfers between locations', 'Purchase orders and goods received', 'Batches and expiry dates'] },
-  { area: 'Running the business', items: ['Profit after delivery and ad costs', 'Sales, delivery and stock reports', 'Staff roles and locations', 'A log of who did what'] },
-]
-
-const PARTNERS = [
-  { use: 'Payments', names: 'Paystack, Flutterwave, Monnify, OPay' },
-  { use: 'Online stores', names: 'Shopify, WooCommerce, Wix' },
-  { use: 'Courier booking', names: 'Terminal Africa' },
+const STORES: Array<{ photo: PhotoName; alt: string; name: string; text: string; className: string; position?: string }> = [
+  { photo: 'fashion', alt: 'A smiling trader in a stall of cloth and handmade bags', name: 'Fashion', text: 'Every size and colour has its own stock, so “medium in blue” is never a guess.', className: 'lg:col-span-5 lg:row-span-2' },
+  { photo: 'beauty', alt: 'A woman painting her nails at a table with a mirror', name: 'Beauty', text: 'Follow batches and expiry dates, and sell the oldest first.', className: 'lg:col-span-7', position: 'object-[50%_30%]' },
+  { photo: 'food', alt: 'A smiling food seller at her market stall', name: 'Food', text: 'Price delivery by state and know what is running low.', className: 'lg:col-span-3', position: 'object-[50%_45%]' },
+  { photo: 'parcels', alt: 'A seller carrying a stack of boxes', name: 'Home and gifts', text: 'Send from any shop or store you keep goods in.', className: 'lg:col-span-4', position: 'object-[50%_25%]' },
 ]
 
 const QUESTIONS = [
-  { question: 'Do riders need to install an app?', answer: 'No. A rider or courier opens a link in their phone’s browser, sees the parcel, and closes the delivery with the customer’s code.' },
-  { question: 'What if a customer has lost their code?', answer: 'You can send it again. If that is not possible, your staff can confirm the delivery themselves with a reason, and the reason stays on the record.' },
-  { question: 'Do I need a website?', answer: 'No. Each order form has its own link that you can use in ads, on your social pages or in WhatsApp. If you have a website, the form can be placed on it.' },
-  { question: 'Does every order have to be confirmed by phone?', answer: 'No. You decide whether orders go straight through, wait for a call, or wait for a manager’s approval.' },
-  { question: 'What can my marketers see?', answer: 'Their own forms, campaigns, results and pay. Managers see everyone’s.' },
-  { question: 'Can I take my records out?', answer: 'Yes. Products, customers, suppliers and stock levels can be exported to a spreadsheet at any time.' },
-  { question: 'What will it cost after the pilot?', answer: <>Pricing has not been set. You will be told your price and first billing date before anything is charged. <Link to="/pricing" className="text-link">Read about pricing</Link></> },
+  { question: 'Do my riders need an app?', answer: 'No. They open a link in their phone’s browser, see the parcel, and enter the customer’s code when it is delivered.' },
+  { question: 'What if the customer loses the code?', answer: 'Send it again. If that is not possible, your staff can confirm the delivery with a reason, and the reason stays on the record.' },
+  { question: 'I only sell on Instagram and WhatsApp. Is this for me?', answer: 'Yes. DukaOps gives you order forms with their own links to drop in your bio, your ads or a chat. If you also run Shopify, WooCommerce or Wix, those orders come in too.' },
+  { question: 'Can customers pay online?', answer: 'Yes. Connect your own Paystack, Flutterwave, Monnify or OPay account. The money goes to you, never through us.' },
+  { question: 'What can my marketers see?', answer: 'Only their own forms, campaigns, results and pay. Managers see everyone’s.' },
+  { question: 'What will it cost after the pilot?', answer: <>We have not set a price yet. You will hear it from us, with a date, before anything is charged. <Link to="/pricing" className="text-link">More on pricing</Link></> },
 ]
 
 function HomePage() {
   return (
     <>
-      <section className="wrap pt-14 pb-14 lg:pt-24 lg:pb-20">
-        <h1 className="max-w-4xl text-display leading-[1.04] tracking-[-0.03em]">Know where every order is, and who is holding the cash.</h1>
-        <div className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <p className="max-w-2xl text-lead text-slate">DukaOps runs pay-on-delivery stores from the first confirmation call to the final hand-in. Orders, riders, stock and marketers are in one system, with a record behind every step.</p>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <CreateStore />
-            <AskOnWhatsApp />
-          </div>
-        </div>
-      </section>
-
-      {/* The product, answering the headline. */}
-      <div className="bg-linear-to-b from-white from-30% to-mist to-30% pb-16 lg:pb-24">
-        <div className="wrap">
-          <CashScreen />
-          <p className="mt-4 text-sm text-slate">The cash screen in DukaOps, with example data.</p>
-        </div>
-      </div>
-
-      <section className="wrap py-20 lg:py-28">
-        <Heading
-          title="Pay on delivery loses money between people, not in the sale."
-          lead={<>More than half of online sales in Nigeria are paid on delivery, <a className="text-link" href="https://www.dhl.com/discover/en-ng/e-commerce-advice/e-commerce-sector-guides/nigerian-e-commerce-and-the-online-marketplace-edge-" target="_blank" rel="noreferrer">according to DHL</a>. Each of those orders passes through several people before you are paid.</>}
-        />
-        <div className="mt-12 border-t border-ink lg:mt-16">
-          <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] gap-10 border-b border-line py-3 text-slate md:grid" aria-hidden>
-            <span>The gap</span><span>What it costs you</span><span>With DukaOps</span>
-          </div>
-          {GAPS.map((gap) => (
-            <div key={gap.problem} className="grid gap-2 border-b border-line py-6 md:grid-cols-[1fr_1.3fr_1.3fr] md:gap-10">
-              <h3 className="text-lg leading-snug">{gap.problem}</h3>
-              <p className="text-slate">{gap.cost}</p>
-              <p className="font-medium">{gap.answer}</p>
+      <section className="px-3 sm:px-5">
+        <div className="on-dark mx-auto grid max-w-[88rem] items-center gap-12 rounded-[2rem] bg-cobalt px-6 pt-14 pb-40 text-white sm:px-12 sm:pb-20 lg:grid-cols-[1.12fr_1fr] lg:gap-20 lg:px-20 lg:py-20">
+          <div>
+            <h1 className="animate-rise text-display leading-[0.93] tracking-[-0.04em]">From “I’ll take it” to cash in hand.</h1>
+            <p className="mt-7 max-w-xl animate-rise text-lead text-white/85 [animation-delay:120ms]">For stores that sell first and get paid at the door. DukaOps helps you confirm, deliver and collect on every order, and shows you who has the parcel and who has the money.</p>
+            <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:220ms]">
+              <CreateStore inverse />
+              <AskOnWhatsApp inverse />
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="how-it-works" className="scroll-mt-16 bg-mist">
-        <div className="wrap py-20 lg:py-28">
-          <Heading title="Follow one order from start to settled." lead="Choose a stage to see what DukaOps has on record at that point." />
-          <div className="mt-12 lg:mt-16"><OrderWalkthrough /></div>
-        </div>
-      </section>
-
-      <section className="wrap py-20 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-          <Heading title="No one confirms their own work." lead="When a figure decides what someone is paid or owes, a second person or a second source has to confirm it." />
-          <table className="w-full self-start text-left">
-            <caption className="sr-only">What is reported, who reports it, and what confirms it</caption>
-            <thead className="border-b border-ink text-slate max-sm:sr-only">
-              <tr><th scope="col" className="py-3 pr-6 font-normal">Reported</th><th scope="col" className="py-3 pr-6 font-normal">By</th><th scope="col" className="py-3 font-normal">Confirmed by</th></tr>
-            </thead>
-            <tbody>
-              {CHECKS.map((row) => (
-                <tr key={row.report} className="border-b border-line align-top max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:py-4">
-                  <th scope="row" className="font-semibold sm:py-4 sm:pr-6">{row.report}</th>
-                  <td className="text-slate sm:py-4 sm:pr-6">{row.by}</td>
-                  <td className="max-sm:col-span-2 sm:py-4"><span className="text-slate sm:hidden">Confirmed by: </span>{row.check}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="border-t border-line">
-        <div className="wrap py-20 lg:py-28">
-          <Heading title="The rest of the store runs here too." />
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {AREAS.map((group) => (
-              <div key={group.area} className="border-t border-ink pt-5">
-                <h3 className="text-lg">{group.area}</h3>
-                <ul className="mt-4 space-y-2.5 text-slate">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-            ))}
           </div>
-          <Link to="/features" className="text-link mt-10 inline-block">See all features</Link>
-
-          <dl className="mt-16 grid gap-8 border-t border-line pt-8 md:grid-cols-3 md:gap-10">
-            {PARTNERS.map((partner) => (
-              <div key={partner.use}><dt className="text-slate">{partner.use}</dt><dd className="mt-1 text-lg font-medium">{partner.names}</dd></div>
-            ))}
-          </dl>
+          <HeroScene />
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-28">
-          <Heading title="Common questions" />
+      <section className="wrap grid gap-14 py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-24 lg:py-36">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <Heading title="You know these messages." lead="Every seller does. The hard part is that you can’t argue with them, because nothing was written down. DukaOps writes it down." />
+        </div>
+        <Excuses />
+      </section>
+
+      <section id="how-it-works" className="wrap scroll-mt-20 pb-28 lg:pb-40">
+        <Heading title="One parcel, six pairs of hands." lead="Scroll along with Chika’s order. Each person does their part, and the next one always knows where things stand." className="mb-16 lg:mb-24" />
+        <OrderRoute />
+      </section>
+
+      <section className="px-3 sm:px-5">
+        <div className="mx-auto max-w-[88rem] rounded-[2rem] bg-butter px-4 py-16 sm:px-12 lg:px-20 lg:py-24">
+          <div className="grid gap-6 px-2 sm:px-0 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+            <Heading title="End the day knowing what is still out there." />
+            <Reveal><p className="text-lead text-ink/80">No calling round to add it up. Every naira collected at a door sits against a name until it reaches you.</p></Reveal>
+          </div>
+          <Reveal className="mt-12"><CashScreen /></Reveal>
+          <p className="mt-5 px-2 text-sm text-ink/70 sm:px-0">The cash screen in DukaOps, with example names and amounts.</p>
+        </div>
+      </section>
+
+      <section className="wrap py-24 lg:py-36">
+        <Heading title="Whatever you sell, it fits the way you sell it." />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[22rem_24rem] lg:gap-5">
+          {STORES.map((store, index) => (
+            <li key={store.name} className={store.className}>
+              <Reveal delay={index * 90} className="h-full">
+                <div className="group relative h-104 overflow-hidden rounded-[2rem] text-white lg:h-full">
+                  <Photo name={store.photo} alt={store.alt} sizes="(min-width: 64rem) 45rem, (min-width: 40rem) 46vw, 92vw" className={`absolute inset-0 transition-transform duration-700 ease-out-soft group-hover:scale-105 ${store.position ?? ''}`} />
+                  <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/35 via-45% to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                    <h3 className="text-3xl tracking-tight">{store.name}</h3>
+                    <p className="mt-1.5 max-w-sm leading-snug text-white/90">{store.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <Reveal className="mt-14 flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+          <p className="max-w-2xl text-lead text-soft">Works with <strong className="font-semibold text-ink">Paystack, Flutterwave, Monnify, OPay, Shopify, WooCommerce, Wix</strong> and <strong className="font-semibold text-ink">Terminal Africa</strong>.</p>
+          <Link to="/features" className="text-link text-lg">See everything it does</Link>
+        </Reveal>
+      </section>
+
+      <section className="px-3 sm:px-5">
+        <div className="mx-auto grid max-w-[88rem] gap-12 rounded-[2rem] bg-sky px-5 py-16 sm:px-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-20 lg:py-24">
+          <Heading title="Before you ask." lead="Something else? Send us a WhatsApp message. A person answers." />
           <Faq items={QUESTIONS} />
         </div>
       </section>
 
+      <div className="h-3 sm:h-5" />
       <PilotBand />
     </>
   )

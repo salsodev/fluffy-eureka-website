@@ -3,14 +3,14 @@ import type { ReactNode } from 'react'
 
 export function Faq({ items }: { items: Array<{ question: string; answer: ReactNode }> }) {
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-3">
       {items.map((item) => (
-        <details key={item.question} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium hover:text-brand [&::-webkit-details-marker]:hidden">
+        <details key={item.question} className="group rounded-3xl bg-white px-6 open:pb-1 sm:px-8">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold hover:text-cobalt sm:text-xl [&::-webkit-details-marker]:hidden">
             {item.question}
-            <ChevronDown className="h-5 w-5 shrink-0 text-slate transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+            <ChevronDown className="h-6 w-6 shrink-0 text-cobalt transition-transform duration-300 group-open:rotate-180" aria-hidden />
           </summary>
-          <div className="max-w-prose pb-6 text-slate">{item.answer}</div>
+          <div className="max-w-prose pb-6 text-soft">{item.answer}</div>
         </details>
       ))}
     </div>

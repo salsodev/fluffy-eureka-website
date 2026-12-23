@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 import { AskOnWhatsApp, CreateStore } from '@/components/Action'
 import { Faq } from '@/components/Faq'
+import { Photo } from '@/components/Photo'
 import { Heading } from '@/components/Section'
 import { pageHead } from '@/lib'
 
@@ -30,32 +31,25 @@ const QUESTIONS = [
 
 function PricingPage() {
   return (
-    <>
-      <section className="wrap grid gap-14 pt-16 pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-20 lg:pt-24 lg:pb-28">
-        <div>
-          <h1 className="text-display leading-[1.04] tracking-[-0.03em]">Free during the pilot.</h1>
-          <p className="mt-6 max-w-xl text-lead text-slate">We are working with a small number of stores before setting a price. Pilot stores use every feature at no charge, and nothing is billed without notice.</p>
-        </div>
-        <div className="rounded-lg border border-line">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line p-6 sm:p-8">
-            <div><h2 className="text-xl">Pilot plan</h2><p className="mt-1 text-slate">For stores that sell on pay on delivery</p></div>
-            <p className="text-4xl font-semibold tracking-tight">₦0</p>
-          </div>
-          <ul className="grid gap-x-8 gap-y-3.5 p-6 sm:grid-cols-2 sm:p-8">
-            {INCLUDED.map((item) => <li key={item} className="flex gap-3"><Check className="mt-1 h-4.5 w-4.5 shrink-0 text-brand" aria-hidden />{item}</li>)}
+    <div className="space-y-3 px-3 pb-3 sm:space-y-5 sm:px-5 sm:pb-5">
+      <section className="mx-auto grid max-w-[88rem] gap-3 sm:gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <div className="animate-rise rounded-[2rem] bg-marigold px-6 py-14 sm:px-12 lg:px-20 lg:py-20">
+          <h1 className="text-display leading-[0.95] tracking-[-0.035em]">₦0 while we pilot.</h1>
+          <p className="mt-7 max-w-xl text-lead">We would rather earn your trust before we name a price. Pilot stores get everything, free, and hear from us before anything changes.</p>
+          <ul className="mt-9 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {INCLUDED.map((item) => <li key={item} className="flex gap-3 font-medium"><Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} aria-hidden />{item}</li>)}
           </ul>
-          <div className="flex flex-wrap gap-3 border-t border-line p-6 sm:p-8">
+          <div className="mt-10 flex flex-wrap gap-3">
             <CreateStore />
             <AskOnWhatsApp message="Hi DukaOps, I have a question about pricing." />
           </div>
         </div>
+        <div className="max-h-120 animate-open overflow-hidden rounded-[2rem] lg:relative lg:max-h-none"><Photo name="parcels" alt="A seller smiling as she carries a stack of boxes" eager sizes="(min-width: 64rem) 38rem, 95vw" className="object-[50%_20%] lg:absolute lg:inset-0" /></div>
       </section>
-      <section className="border-t border-line">
-        <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-28">
-          <Heading title="Pricing questions" />
-          <Faq items={QUESTIONS} />
-        </div>
+      <section className="mx-auto grid max-w-[88rem] gap-12 rounded-[2rem] bg-sky px-5 py-16 sm:px-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-20 lg:py-24">
+        <Heading title="And after the pilot?" />
+        <Faq items={QUESTIONS} />
       </section>
-    </>
+    </div>
   )
 }
