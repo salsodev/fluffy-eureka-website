@@ -2,7 +2,7 @@
  * Photographs from Pexels, free for commercial use under the Pexels licence.
  * The people in them are models, not DukaOps customers: never caption them as such.
  * Files: public/photos/<name>-1000.webp and -520.webp. The small faces are
- * Pexels 7690317, 6867941, 6868275, 36053652 and 13456097.
+ * Pexels 6867941, 6868275, 36053652 and 13456097.
  */
 export const PHOTOS = {
   hero: { width: 960, height: 1067 }, // Pexels 7464701
@@ -16,10 +16,9 @@ export const PHOTOS = {
   food: { width: 1000, height: 1005 }, // Pexels 40045494
   beauty: { width: 1000, height: 741 }, // Pexels 7690313
   parcels: { width: 1000, height: 1245 }, // Pexels 7552575
-  portrait: { width: 1000, height: 1250 }, // Pexels 37357477
   team: { width: 1000, height: 834 }, // Pexels 9301305
-  joy: { width: 1000, height: 1250 }, // Pexels 33721646
   desk: { width: 1000, height: 889 }, // Pexels 5685959
+  joy: { width: 1000, height: 1250 }, // Pexels 33721646
 } as const
 
 export type PhotoName = keyof typeof PHOTOS

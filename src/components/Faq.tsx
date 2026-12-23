@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 
 interface Item { question: string; answer: ReactNode }
 
-function Column({ items }: { items: Array<Item> }) {
+/** Questions that open in place. */
+export function Faq({ items }: { items: Array<Item> }) {
   return (
     <div className="space-y-3">
       {items.map((item) => (
@@ -17,11 +18,4 @@ function Column({ items }: { items: Array<Item> }) {
       ))}
     </div>
   )
-}
-
-/** Questions that open in place. In two columns, one opening never moves the other. */
-export function Faq({ items, columns }: { items: Array<Item>; columns?: boolean }) {
-  if (!columns) return <Column items={items} />
-  const half = Math.ceil(items.length / 2)
-  return <div className="grid gap-3 lg:grid-cols-2 lg:gap-5"><Column items={items.slice(0, half)} /><Column items={items.slice(half)} /></div>
 }

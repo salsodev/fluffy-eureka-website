@@ -13,16 +13,27 @@ export function Heading({ title, lead, className }: { title: string; lead?: Reac
   )
 }
 
-/** The top of an inner page. */
-export function PageTop({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }) {
+/** A section's title, with its introduction beside it on wide screens. */
+export function SplitHeading({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className={cn('wrap grid items-center gap-12 pt-14 pb-16 lg:gap-20 lg:pt-20 lg:pb-24', children && 'lg:grid-cols-[1.15fr_1fr]')}>
-      <div className="max-w-4xl animate-rise">
-        <h1 className="text-display leading-[0.97] tracking-[-0.035em]">{title}</h1>
-        <p className="mt-7 max-w-2xl text-lead text-soft">{lead}</p>
-      </div>
-      {children}
-    </header>
+    <Reveal className="wrap grid gap-x-16 gap-y-5 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+      <h2 className="text-title leading-[1.02] tracking-[-0.025em]">{title}</h2>
+      <div className="text-lead text-soft">{children}</div>
+    </Reveal>
+  )
+}
+
+/** A rounded panel that nearly fills the width: the site's main building block. */
+export function Stage({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className="px-3 sm:px-5"><div className={cn('mx-auto max-w-[88rem] rounded-3xl', className)}>{children}</div></div>
+}
+
+/** The first panel of a page. It runs up behind the floating header. */
+export function Hero({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <section className="px-3 pt-3 sm:px-5 sm:pt-5">
+      <div className={cn('on-dark mx-auto max-w-[88rem] rounded-3xl bg-cobalt px-6 pt-32 text-white sm:px-12 sm:pt-40 lg:px-20', className)}>{children}</div>
+    </section>
   )
 }
 

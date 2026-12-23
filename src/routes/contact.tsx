@@ -1,68 +1,86 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import { Check, Copy, Mail, MessageCircle } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ContactForm } from '@/components/ContactForm'
+import { Faq } from '@/components/Faq'
 import { Photo } from '@/components/Photo'
-import { site, whatsappLink } from '@/site.config'
+import { Heading, Hero } from '@/components/Section'
 import { pageHead } from '@/lib'
+import { site, whatsappLink } from '@/site.config'
 
 export const Route = createFileRoute('/contact')({
   head: () => pageHead('Contact', 'Talk to the people building DukaOps, on WhatsApp or by email.', '/contact'),
   component: ContactPage,
 })
 
-const fieldClass = 'mt-2 block w-full rounded-xl border border-soft/60 bg-white px-4 py-3.5 text-base font-normal text-ink focus:border-cobalt'
+const NEXT = [
+  { name: 'You write to us', text: 'A few words about what you sell and what keeps going wrong is plenty.' },
+  { name: 'A person replies', text: `Someone who works on DukaOps answers ${site.replyTime}, and may ask how your store runs today.` },
+  { name: 'You try it with your orders', text: 'If it suits you, create your store for free and keep us on the chat while you set it up.' },
+]
+
+const QUESTIONS = [
+  { question: 'What does it cost?', answer: <>Nothing during the pilot, with every feature included. <Link to="/pricing" className="text-link">See pricing</Link></> },
+  { question: 'Can it do what I need?', answer: <>The quickest way to know is to try the working examples on our <Link to="/features" className="text-link">features page</Link>. If you’re still not sure, tell us how you sell.</> },
+  { question: 'Do I have to talk to someone first?', answer: <>No. You can <a href={site.signUpUrl} className="text-link">create your store</a> with your email address and look around.</> },
+]
 
 function ContactPage() {
-  const [name, setName] = useState('')
-  const [business, setBusiness] = useState('')
-  const [message, setMessage] = useState('')
-  const [problem, setProblem] = useState('')
+  return (
+    <>
+      <Hero className="grid grid-cols-1 gap-12 px-3 pb-3 sm:px-5 sm:pb-5 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-32 lg:pr-5 lg:pl-20">
+        <div className="flex animate-rise flex-col max-lg:px-3 sm:max-lg:px-7 lg:py-14">
+          <h1 className="text-display leading-[0.95] tracking-[-0.04em]">Tell us about your store.</h1>
+          <p className="mt-6 max-w-md text-lead text-white/85">You’ll be talking to the people who build DukaOps. We reply {site.replyTime}.</p>
+          <ul className="mt-10 space-y-3 lg:mt-auto lg:pt-12">
+            <Direct icon={MessageCircle} name="WhatsApp" value={site.whatsappDisplay} href={whatsappLink()} copy="Copy the WhatsApp number" external />
+            <Direct icon={Mail} name="Email" value={site.email} href={`mailto:${site.email}`} copy="Copy the email address" />
+          </ul>
+        </div>
+        <div className="animate-rise [animation-delay:120ms]"><ContactForm /></div>
+      </Hero>
 
-  const text = () => [
-    `Hi DukaOps, I'm ${name.trim()}${business.trim() ? ` from ${business.trim()}` : ''}.`,
-    message.trim(),
-  ].join('\n\n')
+      <section className="wrap grid items-center gap-12 py-24 lg:grid-cols-[1fr_1.15fr] lg:gap-24 lg:py-36">
+        <div className="aspect-square overflow-hidden rounded-3xl"><Photo name="call" alt="A woman in a headset, laughing on a call" /></div>
+        <div>
+          <Heading title="What happens after you write." />
+          <ol className="mt-10">
+            {NEXT.map((step, index) => (
+              <li key={step.name} className="relative flex gap-6 pb-9 last:pb-0">
+                {index < NEXT.length - 1 && <span className="absolute top-12 bottom-0 left-[1.4375rem] w-0.5 bg-line" aria-hidden />}
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cobalt font-display text-xl font-bold text-white" aria-hidden>{index + 1}</span>
+                <div className="pt-1.5"><h3 className="text-2xl tracking-tight">{step.name}</h3><p className="mt-1.5 max-w-md text-soft">{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-  const ready = () => {
-    if (!name.trim() || !message.trim()) {
-      setProblem('Enter your name and a message before sending.')
-      return false
-    }
-    setProblem('')
-    return true
-  }
+      <section className="border-t border-line bg-fog"><div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:py-28">
+        <Heading title="Maybe it’s one of these." />
+        <Faq items={QUESTIONS} />
+      </div></section>
+    </>
+  )
+}
+
+function Direct({ icon: Icon, name, value, href, copy, external }: { icon: LucideIcon; name: string; value: string; href: string; copy: string; external?: boolean }) {
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 2500)
+    return () => window.clearTimeout(timer)
+  }, [copied])
 
   return (
-    <div className="wrap grid gap-14 pt-14 pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:pt-20 lg:pb-32">
-      <div className="animate-rise">
-        <h1 className="text-display leading-[0.97] tracking-[-0.035em]">Tell us about your store.</h1>
-        <p className="mt-6 max-w-lg text-lead text-soft">What do you sell? Who delivers it? What keeps going wrong? We read every message and reply {site.replyTime}.</p>
-        <dl className="mt-9 max-w-lg border-t border-line">
-          <div className="flex flex-wrap justify-between gap-x-6 border-b border-line py-4"><dt className="text-soft">WhatsApp</dt><dd><a href={whatsappLink()} target="_blank" rel="noreferrer" className="text-link">{site.whatsappDisplay}</a></dd></div>
-          <div className="flex flex-wrap justify-between gap-x-6 border-b border-line py-4"><dt className="text-soft">Email</dt><dd><a href={`mailto:${site.email}`} className="text-link">{site.email}</a></dd></div>
-        </dl>
-        <div className="mt-10 aspect-[16/9] max-w-lg overflow-hidden rounded-3xl"><Photo name="desk" alt="A woman on a phone call at her desk" eager className="object-[50%_35%]" /></div>
-      </div>
-
-      <form className="self-start rounded-3xl border border-line bg-white p-6 shadow-[0_40px_80px_-52px_rgb(23_20_47/0.5)] sm:p-10" onSubmit={(event) => event.preventDefault()} noValidate>
-        <h2 className="text-4xl tracking-tight">Send a message</h2>
-        <p className="mt-2 text-soft">Your message opens in WhatsApp or your email app, ready to send.</p>
-        <div className="mt-7 space-y-5">
-          <label className="block font-semibold">Your name
-            <input className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" aria-describedby={problem ? 'contact-problem' : undefined} />
-          </label>
-          <label className="block font-semibold">Store name <span className="font-normal text-soft">(optional)</span>
-            <input className={fieldClass} value={business} onChange={(event) => setBusiness(event.target.value)} autoComplete="organization" />
-          </label>
-          <label className="block font-semibold">Message
-            <textarea className={`${fieldClass} min-h-36 resize-y`} value={message} onChange={(event) => setMessage(event.target.value)} aria-describedby={problem ? 'contact-problem' : undefined} />
-          </label>
-        </div>
-        {problem && <p id="contact-problem" className="mt-5 font-medium text-[#a3200d]" role="alert">{problem}</p>}
-        <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" className="h-14 rounded-xl bg-cobalt px-7 text-lg font-semibold text-white transition-colors hover:bg-cobalt-dark" onClick={() => { if (ready()) window.open(whatsappLink(text()), '_blank', 'noreferrer') }}>Send on WhatsApp</button>
-          <button type="button" className="h-14 rounded-xl border-2 border-ink/20 px-7 text-lg font-semibold transition-colors hover:border-ink" onClick={() => { if (ready()) window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('About DukaOps')}&body=${encodeURIComponent(text())}` }}>Send by email</button>
-        </div>
-      </form>
-    </div>
+    <li className="flex items-center gap-3 rounded-2xl bg-white/10 p-3 sm:gap-4 sm:pr-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-cobalt"><Icon className="h-5 w-5" aria-hidden /></span>
+      <p className="min-w-0 flex-1 leading-snug"><span className="block text-[0.9375rem] text-white/80">{name}</span><a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className={`block text-[0.9375rem] font-semibold hover:underline sm:text-lg ${external ? 'whitespace-nowrap' : 'break-words'}`}>{value}</a></p>
+      <button type="button" aria-label={copy} onClick={() => { void navigator.clipboard.writeText(value).then(() => setCopied(true), () => undefined) }} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-white/15">
+        {copied ? <Check className="h-5 w-5 animate-pop" strokeWidth={3} aria-hidden /> : <Copy className="h-5 w-5" aria-hidden />}
+      </button>
+      <span role="status" className="sr-only">{copied ? 'Copied' : ''}</span>
+    </li>
   )
 }

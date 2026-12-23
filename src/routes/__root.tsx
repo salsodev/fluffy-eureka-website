@@ -41,7 +41,7 @@ function Document({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <div className="wrap py-28">
+    <div className="wrap pt-44 pb-28">
       <h1 className="text-title tracking-tight">Page not found</h1>
       <p className="mt-4 max-w-xl text-lead text-soft">The address may be mistyped, or the page may have moved.</p>
       <Link to="/" className="text-link mt-8 inline-block">Go to the home page</Link>

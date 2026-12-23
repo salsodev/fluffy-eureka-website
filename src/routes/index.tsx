@@ -1,14 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { AskOnWhatsApp, CreateStore } from '@/components/Action'
 import { Connections } from '@/components/Connections'
-import { DayChat } from '@/components/DayChat'
 import { DayClose } from '@/components/DayClose'
 import { Faq } from '@/components/Faq'
 import { HeroScene } from '@/components/HeroScene'
 import { Reveal } from '@/components/motion'
 import { OrderRoute } from '@/components/OrderRoute'
 import { Photo } from '@/components/Photo'
-import { Heading, PilotBand } from '@/components/Section'
+import { Heading, PilotBand, SplitHeading, Stage } from '@/components/Section'
+import { StoreMorning } from '@/components/StoreMorning'
 import { pageHead } from '@/lib'
 import { whatsappLink } from '@/site.config'
 import type { PhotoName } from '@/photos'
@@ -41,69 +41,71 @@ const QUESTIONS = [
 function HomePage() {
   return (
     <>
-      <section className="px-3 sm:px-5">
-        <div className="on-dark mx-auto grid max-w-[88rem] items-center gap-12 rounded-3xl bg-cobalt px-6 pt-14 pb-40 text-white sm:px-12 sm:pb-20 lg:grid-cols-[1.12fr_1fr] lg:gap-20 lg:px-20 lg:py-20">
-          <div>
-            <h1 className="animate-rise text-display leading-[0.93] tracking-[-0.04em]">From “I’ll take it” to cash in hand.</h1>
-            <p className="mt-7 max-w-xl animate-rise text-lead text-white/85 [animation-delay:120ms]">For stores that sell first and get paid at the door. DukaOps helps you confirm, deliver and collect on every order, and shows you who has the parcel and who has the money.</p>
+      <section className="px-3 pt-3 sm:px-5 sm:pt-5">
+        <div className="on-dark mx-auto grid max-w-[88rem] rounded-3xl bg-cobalt text-white lg:grid-cols-[1.2fr_1fr]">
+          <div className="flex flex-col justify-center px-6 pt-32 pb-12 sm:px-12 sm:pt-40 lg:py-36 lg:pr-32 lg:pl-20">
+            <h1 className="animate-rise text-[clamp(3rem,1.5rem+5.6vw,6rem)] leading-[0.92] tracking-[-0.045em]">From “I’ll take it” to cash in hand.</h1>
+            <p className="mt-7 max-w-lg animate-rise text-lead text-white/85 [animation-delay:120ms]">Confirm, deliver and collect on every order, and always know who has the parcel and who has the money.</p>
             <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:220ms]">
               <CreateStore inverse />
               <AskOnWhatsApp inverse />
             </div>
+            <p className="mt-5 animate-rise text-white/75 [animation-delay:300ms]">Free for stores in the pilot. No card needed.</p>
           </div>
           <HeroScene />
         </div>
       </section>
 
-      <section className="wrap py-24 lg:py-32">
-        <DayChat>
-          <Heading title="You know these messages." lead="They arrive all day, and each one asks you to take somebody’s word for it. Here is the same day with the record beside it." />
-        </DayChat>
+      <section className="pt-48 lg:pt-36">
+        <SplitHeading title="Open your store. See what needs you.">DukaOps starts your day with the work that is waiting. Do it here, and the order, the stock and the money stay in step.</SplitHeading>
+        <Stage className="mt-10 bg-fog p-3 sm:p-8 lg:mt-14 lg:p-16"><StoreMorning /></Stage>
       </section>
 
-      <section id="how-it-works" className="wrap scroll-mt-20 pb-28 lg:pb-40">
-        <Heading title="One parcel, six pairs of hands." lead="Scroll along with Chika’s order. Each person does their part, and the next one always knows where things stand." className="mb-16 lg:mb-24" />
-        <OrderRoute />
+      <section id="how-it-works" className="scroll-mt-20 pt-24 lg:pt-40">
+        <SplitHeading title="One parcel, six pairs of hands.">Scroll along with Chika’s order. Each person does their part, and the next one always knows where things stand.</SplitHeading>
+        <div className="wrap mt-14 lg:mt-24"><OrderRoute /></div>
       </section>
 
-      <section className="on-dark bg-ink text-white">
-        <div className="wrap py-20 lg:py-28"><DayClose /></div>
+      <section className="pt-28 lg:pt-44">
+        <Stage className="on-dark bg-ink px-5 py-16 text-white sm:px-12 lg:px-20 lg:py-24"><DayClose /></Stage>
       </section>
 
-      <section className="wrap py-24 lg:py-36">
-        <Heading title="Whatever you sell, it fits the way you sell it." />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[22rem_24rem] lg:gap-5">
-          {STORES.map((store, index) => (
-            <li key={store.name} className={store.className}>
-              <Reveal delay={index * 90} className="h-full">
-                <div className="group relative h-104 overflow-hidden rounded-3xl text-white lg:h-full">
-                  <Photo name={store.photo} alt={store.alt} sizes="(min-width: 64rem) 45rem, (min-width: 40rem) 46vw, 92vw" className={`absolute inset-0 transition-transform duration-700 ease-out-soft group-hover:scale-105 ${store.position ?? ''}`} />
-                  <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/35 via-45% to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                    <h3 className="text-3xl tracking-tight">{store.name}</h3>
-                    <p className="mt-1.5 max-w-sm leading-snug text-white/90">{store.text}</p>
+      <section className="pt-24 lg:pt-40">
+        <SplitHeading title="Whatever you sell, it fits the way you sell it.">Clothes, creams, food or furniture: the sizes, dates and delivery prices work the way your goods do. <Link to="/features" className="text-link">See every feature</Link></SplitHeading>
+        <Stage className="mt-10 lg:mt-14">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12 lg:grid-rows-[23rem_25rem]">
+            {STORES.map((store, index) => (
+              <li key={store.name} className={store.className}>
+                <Reveal delay={index * 90} className="h-full">
+                  <div className="group relative h-104 overflow-hidden rounded-3xl text-white lg:h-full">
+                    <Photo name={store.photo} alt={store.alt} sizes="(min-width: 64rem) 48rem, (min-width: 40rem) 48vw, 96vw" className={`absolute inset-0 transition-transform duration-700 ease-out-soft group-hover:scale-105 ${store.position ?? ''}`} />
+                    <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/35 via-45% to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                      <h3 className="text-3xl tracking-tight lg:text-4xl">{store.name}</h3>
+                      <p className="mt-1.5 max-w-sm leading-snug text-white/90">{store.text}</p>
+                    </div>
                   </div>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <Link to="/features" className="text-link mt-10 inline-block text-lg">See everything it does</Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Stage>
       </section>
 
-      <section className="border-y border-line bg-fog">
-        <div className="wrap py-20 lg:py-28">
-          <Heading title="Keep the tools you already use." lead="Connect your own accounts. Payments go straight to you, and DukaOps never holds your money." className="mb-12 lg:mb-14" />
-          <Connections />
-        </div>
+      <section className="pt-24 lg:pt-40">
+        <SplitHeading title="Keep the tools you already use.">Connect your own accounts. Payments go straight to you, and DukaOps never holds your money.</SplitHeading>
+        <Stage className="mt-10 bg-fog px-4 py-12 sm:px-10 lg:mt-14 lg:px-16 lg:py-20"><Connections /></Stage>
       </section>
 
-      <section className="wrap py-24 lg:py-32">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 lg:mb-14">
+      <section className="wrap grid gap-10 py-24 lg:grid-cols-[1fr_1.45fr] lg:gap-20 lg:py-40">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading title="Before you ask." lead="The questions store owners usually start with." />
-          <Reveal><p className="max-w-xs text-soft">Not here? <a href={whatsappLink('Hi DukaOps, I have a question.')} target="_blank" rel="noreferrer" className="text-link">Ask us on WhatsApp</a> and a person will answer.</p></Reveal>
+          <a href={whatsappLink('Hi DukaOps, I have a question.')} target="_blank" rel="noreferrer" className="group mt-9 flex items-center gap-4 rounded-3xl bg-fog p-4 pr-6 transition-colors hover:bg-sky">
+            <span className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl"><Photo name="desk" alt="" sizes="5rem" className="object-[55%_30%]" /></span>
+            <span className="leading-snug"><span className="block text-lg font-semibold">Is yours not here?</span><span className="mt-0.5 block text-soft">Ask us on WhatsApp and a person will answer.</span></span>
+          </a>
         </div>
-        <Faq items={QUESTIONS} columns />
+        <Faq items={QUESTIONS} />
       </section>
 
       <PilotBand />

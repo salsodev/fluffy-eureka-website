@@ -68,6 +68,10 @@
   h3 {
     @apply font-display font-bold text-balance;
   }
+  p,
+  dd {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: 3px solid var(--color-cobalt);
     outline-offset: 3px;
@@ -99,6 +103,22 @@
     .reveal-right { transform: translateX(32px) scale(0.96); }
     .reveal[data-in='true'] { opacity: 1; transform: none; }
   }
+
+  /* Bars that grow to their size the first time they are seen. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .grow-bar { transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out-soft); }
+    .grow-bar[data-in='true'] { transform: none; }
+  }
+
+  /* The slider, on dark backgrounds. */
+  .range {
+    height: 2.75rem;
+    appearance: none;
+    background: linear-gradient(to right, var(--color-marigold) var(--fill), rgb(255 255 255 / 0.22) var(--fill)) center / 100% 0.5rem no-repeat;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-thumb { appearance: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 6px solid var(--color-marigold); background: white; }
+  .range::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 6px solid var(--color-marigold); background: white; }
 
   /* Questions open smoothly where the browser can. */
   @supports (interpolate-size: allow-keywords) {

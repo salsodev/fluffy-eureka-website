@@ -1,6 +1,6 @@
 import { cn } from '@/lib'
 
-export type FaceName = 'bisi' | 'musa' | 'blessing' | 'seyi' | 'tunde'
+export type FaceName = 'musa' | 'blessing' | 'tunde'
 
 /** A small round portrait. The name is always written beside it. */
 export function Face({ name, className }: { name: FaceName; className?: string }) {

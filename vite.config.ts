@@ -10,7 +10,8 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: true, failOnError: true },
+      // Menu links such as /features#stock are places on a page, not pages.
+      prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !path.includes('#') },
     }),
     viteReact(),
   ],
