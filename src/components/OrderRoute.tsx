@@ -93,7 +93,7 @@ export function OrderRoute() {
   }, [path])
 
   return (
-    <ol ref={box} className="relative isolate space-y-16 lg:space-y-28">
+    <ol ref={box} className="relative isolate space-y-16 lg:space-y-0">
       <li className="pointer-events-none absolute inset-0 -z-10" role="presentation" aria-hidden>
         <svg className="h-full w-full overflow-visible" fill="none">
           <path d={path} stroke="var(--color-line)" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 16" />
@@ -110,7 +110,7 @@ export function OrderRoute() {
         const here = index < reached
         const flip = index % 2 === 1
         return (
-          <li key={stop.title} className="grid items-center gap-7 lg:grid-cols-2 lg:gap-24">
+          <li key={stop.title} className={cn('grid items-center gap-7 lg:grid-cols-2 lg:gap-24', index > 0 && 'lg:-mt-20')}>
             <div className={cn('relative w-full max-w-[27rem]', flip ? 'lg:order-2 lg:justify-self-end' : '')}>
               <div data-stop className={cn('aspect-square overflow-hidden rounded-3xl transition-transform duration-700 ease-out-soft', 'bg-fog', here ? 'scale-100' : 'scale-[0.94]')}>
                 <Photo name={stop.photo} alt={stop.alt} sizes="(min-width: 64rem) 27rem, 92vw" />

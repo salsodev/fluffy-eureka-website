@@ -1,11 +1,12 @@
 /**
  * Photographs from Pexels, free for commercial use under the Pexels licence.
  * The people in them are models, not DukaOps customers: never caption them as such.
- * Files: public/photos/<name>-1000.webp and -520.webp. The small faces are
+ * Files: public/photos/<name>-1000.webp and -520.webp (and -<large>.webp where given). The small faces are
  * Pexels 6867941, 6868275, 36053652 and 13456097.
  */
 export const PHOTOS = {
   hero: { width: 960, height: 1067 }, // Pexels 7464701
+  wide: { width: 1800, height: 1080, large: 1800 }, // Pexels 7464701, the whole picture
   order: { width: 1000, height: 1000 }, // Pexels 6000097
   call: { width: 1000, height: 1000 }, // Pexels 7690317
   pack: { width: 1000, height: 1000 }, // Pexels 7464690
