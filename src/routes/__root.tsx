@@ -12,7 +12,10 @@ export const Route = createRootRoute({
       { name: 'theme-color', content: '#ffffff' },
     ],
     links: [
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      // Raise ?v= when the icon changes: browsers keep an old tab icon for a long time.
+      { rel: 'icon', href: '/favicon.ico?v=2', sizes: '32x32' },
+      { rel: 'icon', href: '/favicon.svg?v=2', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'stylesheet', href: appCss },
     ],
   }),
